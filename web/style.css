@@ -814,3 +814,23 @@ body.con-resultados[data-vista="mapa"] .volver-resultados { display: inline-flex
   .vt-circulo .vt-texto { font-size: 12.5px; }
   .vt-circulo-ir .vt-flecha { width: 36px; height: 36px; }
 }
+
+/* círculo perfecto: el diámetro (--d) sale del tamaño de la celda y todo el contenido se mide en proporción a él,
+   así el contenido nunca estira el círculo hasta volverlo óvalo */
+.vt-invita { container-type: size; height: 100%; }
+.vt-circulo { --d: min(100cqw, 100cqh, 360px); width: var(--d); height: var(--d); aspect-ratio: auto; flex: none;
+  padding: calc(var(--d) * .14); gap: calc(var(--d) * .028); font-size: calc(var(--d) / 25); overflow: hidden; }
+.vt-circulo .vt-tag { font-size: .72em; }
+.vt-circulo .vt-titulo { font-size: 1.85em; max-width: 9ch; }
+.vt-circulo .vt-texto { font-size: .95em; max-width: 22ch; }
+.vt-circulo-ir { font-size: .82em; gap: .5em; }
+.vt-circulo-ir .vt-flecha { width: 2.6em; height: 2.6em; }
+@media (max-width: 640px) { .vt-invita { height: min(92vw, 360px); } }
+@media (max-width: 380px) {
+  .vt-circulo { padding: calc(var(--d) * .14); gap: calc(var(--d) * .028); }
+  .vt-circulo .vt-tag { font-size: .72em; } .vt-circulo .vt-titulo { font-size: 1.85em; }
+  .vt-circulo .vt-texto { font-size: .95em; } .vt-circulo-ir .vt-flecha { width: 2.6em; height: 2.6em; }
+}
+/* el círculo no se inclina al pasar el mouse: el giro en perspectiva lo achata en óvalo */
+.con-ola .vt-card.vt-invita.girada:hover, .vt-card.vt-invita:hover { transform: none; }
+.vt-circulo:hover { transform: scale(1.03); }
