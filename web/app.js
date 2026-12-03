@@ -1210,10 +1210,78 @@
     // por si alguna historia quedara sin grupo conocido, va al final
     todas.forEach((x) => { if (!lista.includes(x)) lista.push(x); });
     const caja = $("#rv-tema");
-    caja.innerHTML = `<h2 class="solo-lectores">${esc(grupoNombre(g))}</h2><div class="vt-grilla">${lista.map(({ h, i }) => tarjeta(h, i)).join("")}</div>`;
+    // ritmo: unas apaisadas, otras verticales y otras cuadradas. Las fotos se llevan las formas grandes
+    // (apaisada, vertical, cuadrada…); las de solo texto alternan cuadrada, cuadrada, vertical
+    const CON_FOTO = ["ancha", "alta", "cuadrada"], SOLO_TEXTO = ["cuadrada", "cuadrada", "alta"];
+    let nf = 0, nt = 0;
+    const formas = lista.map(({ h }) => (h.imagen ? CON_FOTO[nf++ % 3] : SOLO_TEXTO[nt++ % 3]));
+    caja.innerHTML = `<h2 class="solo-lectores">${esc(grupoNombre(g))}</h2><div class="vt-grilla vt-ritmo">${lista.map(({ h, i }, k) => tarjeta(h, i, formas[k])).join("")}</div>`;
+    const grilla = caja.querySelector(".vt-grilla");
+    cerrarMosaico(grilla, lista);
     activarVideos(caja);
-    activarOla(caja.querySelector(".vt-grilla"));
+    activarOla(grilla);
   }
+
+  // el mosaico no debe terminar con huecos: se simula el acomodo de la grilla (como grid-auto-flow: dense)
+  // y se prueban otras formas para las últimas tarjetas hasta que la última fila quede llena
+  let columnasRitmo = 0;
+  const TAM = { cuadrada: [1, 1], alta: [1, 2], ancha: [2, 1] };
+  function huecos(formas, cols) {
+    const ocupado = [], libre = (r, c) => !(ocupado[r] && ocupado[r][c]);
+    let fondo = 0;
+    for (const f of formas) {
+      const w = Math.min(TAM[f][0], cols), h = TAM[f][1];
+      for (let r = 0, puesto = false; !puesto; r++) {
+        for (let c = 0; c + w <= cols && !puesto; c++) {
+          let cabe = true;
+          for (let i = 0; i < w && cabe; i++) for (let j = 0; j < h && cabe; j++) cabe = libre(r + j, c + i);
+          if (!cabe) continue;
+          for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) (ocupado[r + j] ||= [])[c + i] = true;
+          fondo = Math.max(fondo, r + h); puesto = true;
+        }
+      }
+    }
+    let n = 0;
+    for (let r = 0; r < fondo; r++) for (let c = 0; c < cols; c++) if (libre(r, c)) n++;
+    return n;
+  }
+  function cerrarMosaico(grilla, lista) {
+    const cards = [...grilla.children];
+    const cols = getComputedStyle(grilla).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+    columnasRitmo = cols;
+    if (cols < 2) return;
+    const formas = cards.map((c) => ["ancha", "alta", "cuadrada"].find((f) => c.classList.contains(`vt-f-${f}`)));
+    if (!huecos(formas, cols)) return;
+    // se prueban combinaciones para las últimas 5 tarjetas (las de solo texto no van apaisadas)
+    const k = Math.min(5, formas.length), base = formas.slice(0, -k);
+    const opciones = cards.slice(-k).map((c, j) => (lista[formas.length - k + j].h.imagen ? ["ancha", "alta", "cuadrada"] : ["cuadrada", "alta"]));
+    let mejor = null, menos = Infinity, cambios = Infinity;
+    const probar = (j, cola) => {
+      if (j === k) {
+        const n = huecos(base.concat(cola), cols);
+        const dif = cola.filter((f, i) => f !== formas[base.length + i]).length;   // cambiar lo menos posible
+        if (n < menos || (n === menos && dif < cambios)) { menos = n; cambios = dif; mejor = cola; }
+        return;
+      }
+      opciones[j].forEach((f) => probar(j + 1, cola.concat(f)));
+    };
+    probar(0, []);
+    mejor.forEach((f, j) => {
+      const c = cards[base.length + j];
+      c.classList.remove("vt-f-ancha", "vt-f-alta", "vt-f-cuadrada");
+      c.classList.add(`vt-f-${f}`);
+    });
+  }
+  // si al cambiar el ancho cambia el número de columnas, se vuelve a cerrar el mosaico
+  addEventListener("resize", () => {
+    clearTimeout(cerrarMosaico._t);
+    cerrarMosaico._t = setTimeout(() => {
+      const g = $("#rv-tema .vt-grilla");
+      if (!g || temaActual < 0) return;
+      const cols = getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length;
+      if (cols !== columnasRitmo) mostrarTema(temaActual);
+    }, 200);
+  });
 
   /* Dial: los temas van sobre un arco alrededor del círculo, como la rueda de conceptos del juego.
      pos es continuo (en «temas»); el tema cuyo desfase con pos es 0 está en la aguja (a la derecha del círculo).
@@ -1358,8 +1426,8 @@
   })();
 
   const resumen = (p) => p.length > 170 ? p.slice(0, 160).replace(/\s+\S*$/, "") + "…" : p;
-  function tarjeta(h, i) {
-    const color = colorDe(h);
+  function tarjeta(h, i, forma = "cuadrada") {
+    const color = colorDe(h) + ` vt-f-${forma}`;
     const cabeza = `<div class="vt-cabeza"><span class="vt-num">${h.num}</span></div>`;
     const titulo = `<h2 class="vt-titulo">${esc(tituloDe(h))}</h2>`;
     if (h.imagen) return `

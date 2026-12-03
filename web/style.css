@@ -993,3 +993,37 @@ html[lang="en"] .revisados-lista:empty::before { content: "The concepts from eac
   .barra, body[data-vista="historias"] .barra { padding-right: 50px; }
   .barra .marca img { height: 16px; }
 }
+
+/* Historias: ritmo del mosaico. Filas de 300 px; apaisada = 2 columnas, vertical = 2 filas, cuadrada = 1 × 1.
+   grid-auto-flow: dense rellena los huecos que dejan las formas grandes */
+.vt-tema .vt-grilla.vt-ritmo { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); grid-auto-rows: 300px; grid-auto-flow: dense; }
+.vt-ritmo .vt-f-ancha { grid-column: span 2; }
+.vt-ritmo .vt-f-alta { grid-row: span 2; }
+/* apaisada con foto: texto a la izquierda, foto a la derecha */
+.vt-ritmo .vt-f-ancha.vt-partida { flex-direction: row; }
+.vt-ritmo .vt-f-ancha.vt-partida .vt-arriba { width: 42%; flex: none; }
+.vt-ritmo .vt-f-ancha.vt-partida .vt-titulo { font-size: clamp(22px, 1.9vw, 30px); }
+/* vertical: título más grande */
+.vt-ritmo .vt-f-alta .vt-titulo { font-size: clamp(24px, 2vw, 32px); }
+/* cuadrada: la foto se queda con el espacio que deje el título; el texto corto se recorta a 3 líneas */
+.vt-ritmo .vt-f-cuadrada .vt-foto { min-height: 110px; }
+.vt-ritmo .vt-f-cuadrada .vt-texto { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vt-ritmo .vt-f-cuadrada.vt-partida .vt-arriba { padding-bottom: 16px; }
+.vt-ritmo .vt-f-cuadrada.vt-partida .vt-titulo { font-size: clamp(19px, 1.45vw, 22px); }
+.vt-ritmo .vt-f-alta.vt-color .vt-texto { -webkit-line-clamp: 9; }
+/* pantallas de dos columnas o menos: la apaisada ocupa todo el ancho */
+@media (max-width: 640px) {
+  .vt-tema .vt-grilla.vt-ritmo { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .vt-ritmo .vt-f-ancha { grid-column: auto; min-height: 260px; }
+  .vt-ritmo .vt-f-ancha.vt-partida { flex-direction: column; }
+  .vt-ritmo .vt-f-ancha.vt-partida .vt-arriba { width: auto; }
+  .vt-ritmo .vt-f-alta { grid-row: auto; min-height: 520px; }
+  .vt-ritmo .vt-f-cuadrada { min-height: 0; aspect-ratio: 1; }
+}
+@media (max-width: 640px) {
+  .vt-ritmo .vt-f-ancha { min-height: 0; aspect-ratio: 5 / 4; }
+  .vt-ritmo .vt-f-ancha .vt-foto { min-height: 90px; }
+  .vt-ritmo .vt-f-ancha.vt-partida .vt-arriba { padding-bottom: 14px; }
+  .vt-ritmo .vt-f-ancha.vt-partida .vt-cabeza { margin-bottom: 10px; }
+  .vt-ritmo .vt-f-ancha.vt-partida .vt-titulo { font-size: 20px; }
+}
