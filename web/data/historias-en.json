@@ -1,0 +1,100 @@
+{
+ "nota": "Traducción al inglés de data/historias.json (hecha a mano). Si cambia una historia en español, hay que actualizarla aquí con el mismo número.",
+ "intro": "Discover how El Bosque teams research, teach and create with artificial intelligence. Here you will find health projects, student experiences and training options.",
+ "grupos": ["This is how we research with AI", "These are our tools", "AI training", "AI in our curricula"],
+ "historias": {
+  "01": {
+   "titulo": "ALMA and the use of AI to support cervical cytology review",
+   "parrafos": [
+    "A team at El Bosque, led by Professor Sandra Perdomo, developed an artificial intelligence prototype to support the reading of cervical cytology samples. In this test, cell samples are studied to identify abnormalities that might require further evaluation.",
+    "ALMA stands for Asistente de Lectura Médica Automatizada (Automated Medical Reading Assistant). The team digitizes cytology slides and gathers images that specialists review and classify. With these examples, an AI model is trained to recognize patterns associated with possible cell abnormalities and to help flag images for specialist review. The development has been presented as a prototype that requires clinical validation."
+   ]
+  },
+  "02": {
+   "titulo": "SavIA-Lab and research with medical images",
+   "parrafos": [
+    "SavIA-Lab is Universidad El Bosque's Laboratory of Advanced Solutions in Virtualization and Artificial Intelligence. It grew out of the work on ALMA, a project that seeks to support the review of cervical cytology samples.",
+    "One line of work is digital pathology: turning slides that are normally examined under a microscope into images that can be analyzed on a computer. The team gathers images and reviews them with specialists to build datasets for research. The University documents the support of the Atenea Agency and the collaboration with the Liga Colombiana Contra el Cáncer in the project for the early detection of cervical cancer."
+   ]
+  },
+  "03": {
+   "titulo": "Lab IAx and the development of AI solutions for health",
+   "parrafos": [
+    "Lab IAx is an open laboratory promoted by Universidad El Bosque's HUB iEX en Salud. It brings together health professionals, researchers, technologists and entrepreneurs to develop and test AI applications in the sector.",
+    "Participants include IPS Salud El Bosque, Los Cobos Medical Center, Amazon Web Services and BGH Tech Partner. The laboratory proposes working both on tools to support medical care and on applications to improve hospital processes. Its page explains how to contact the team to present an idea or explore a collaboration."
+   ]
+  },
+  "04": {
+   "titulo": "Digital tools and artificial intelligence in Architecture",
+   "parrafos": [
+    "A research seedbed at the Faculty of Creation and Communication studies how architectural projects are organized with the help of digital tools and artificial intelligence.",
+    "The work focuses on recognizing the features that shape a project, such as the layout of spaces or the relationship between its parts. The Faculty presents the seedbed as a space for formative research for Architecture students. Its page gathers information about the seedbed and other ways to take part."
+   ]
+  },
+  "05": {
+   "titulo": "Library training on the responsible use of AI",
+   "parrafos": [
+    "The Library offers a training activity for students and faculty who want to learn to use artificial intelligence with sound judgment in their academic work.",
+    "The training is part of the Comprehensive Research Training Program. Anyone who wants to learn about the content or organize a session for their group can write to formacionbiblioteca@unbosque.edu.co."
+   ]
+  },
+  "06": {
+   "titulo": "AcademIA and training in data science and artificial intelligence",
+   "parrafos": [
+    "AcademIA is a portfolio of courses and certifications that the University presented for students, faculty and administrative staff interested in statistics, data science and artificial intelligence.",
+    "The content includes applications in education, health, marketing and administrative management. Data science brings together methods to organize, analyze and interpret information. The portfolio helps identify which courses can meet the needs of each area and lets you check their schedule with the University."
+   ]
+  },
+  "07": {
+   "titulo": "Research on outpatient follow-up of heart failure",
+   "parrafos": [
+    "Universidad El Bosque and Los Cobos Medical Center are carrying out a project to study the follow-up of people with heart failure outside the hospital using connected devices and artificial intelligence.",
+    "The proposal seeks to explore how to integrate information collected through connected devices into an outpatient follow-up model. The project is listed as ongoing in the registry of the Vice-Rectorate for Research. The bank of fundable projects documents its selection in the joint call."
+   ]
+  },
+  "08": {
+   "titulo": "AI in research by the Engineering seedbeds",
+   "parrafos": [
+    "The Faculty of Engineering devoted an edition of its Research Seedbed Fair to artificial intelligence as support for engineering research.",
+    "The program included a lecture on the subject and spaces for the seedbeds to share their projects and experiences. The fair lets students and faculty learn about other teams' research questions and discuss how to incorporate AI tools into their own work."
+   ]
+  },
+  "09": {
+   "titulo": "PhD in Data Science and Artificial Intelligence",
+   "parrafos": [
+    "The Faculty of Sciences has an official program page for the PhD in Data Science and Artificial Intelligence, aimed at training researchers in these fields.",
+    "The program covers advanced research on data and the models that make it possible to analyze it and learn from it. The PhD page lists the curriculum, the admission profile and the admission requirements."
+   ]
+  },
+  "10": {
+   "titulo": "Artificial intelligence in teacher education",
+   "parrafos": [
+    "The Master's in Educational Innovation and Technologies at the Faculty of Education includes AI and data analysis in the design of educational projects.",
+    "The program prepares participants to plan teaching experiences that integrate digital resources. For example, when designing a class activity, the decision about which technology to use starts from what students are expected to learn. The program page explains its approach and training options."
+   ]
+  },
+  "11": {
+   "titulo": "Artificial intelligence to research new medicines",
+   "parrafos": [
+    "The diploma course in Artificial Intelligence for Drug Development covers how computational models can be used in pharmaceutical research.",
+    "One of its topics is machine learning, which consists of training models with data to recognize patterns and produce estimates. The program includes applications to the study of synthesis routes, that is, the chemical steps that make it possible to obtain a compound. The Continuing Education page lets you review the content and ask about upcoming cohorts."
+   ]
+  },
+  "12": {
+   "titulo": "Artificial intelligence in the undergraduate program in Digital Creation",
+   "parrafos": [
+    "The undergraduate program in Digital Creation at the Faculty of Creation and Communication includes AI in a program that combines design, art and technology.",
+    "The program covers programming, content creation and three-dimensional composition. It shares courses with Systems Engineering and learning spaces with other programs in the Faculty. The program page describes the curriculum and the areas the degree combines."
+   ]
+  },
+  "13": {
+   "titulo": "How El Bosque research groups work with artificial intelligence",
+   "parrafos": [
+    "At Universidad El Bosque, artificial intelligence appears both in research lines and in specific projects. In the Faculty of Medicine, three groups mention it explicitly in the name of one of their lines. Community Medicine and Collective Health relates it to the analysis of large volumes of data. The General Surgery and Subspecialties Group includes it among its health innovation topics, and the General Surgery Research Group links it to the development of emerging technologies.",
+    "The projects show how it is applied in other areas. The STEM+B group, in Engineering, is working on a system that combines microwave imaging and AI to study its possible contribution to breast cancer detection. The Basic Oral Research Unit is carrying out a pilot study that combines clinical data with information about the microorganisms on the surface of the tongue. With this data, it seeks to develop a model to support the diagnosis of periodontitis, a disease that affects the tissues that support the teeth.",
+    "AI is also used to research and create in the arts. In Tesoros especulativos (Speculative Treasures), the Expression, Arts and Creation group started from three-dimensional images of Quimbaya pieces to generate new forms. The project turned some of these forms into sculptures and used them to open a conversation about the return and memory of cultural heritage.",
+    "Institutional source for the lines and projects: map of research lines, registry of groups and registry of projects of the Vice-Rectorate for Research."
+   ]
+  }
+ }
+}

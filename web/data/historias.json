@@ -1,6 +1,12 @@
 {
  "titulo": "Historias de inteligencia artificial en la Universidad El Bosque",
  "intro": "Conoce cómo los equipos de El Bosque investigan, enseñan y crean con inteligencia artificial. Aquí encontrarás proyectos de salud, experiencias de estudiantes y opciones de formación.",
+ "grupos": [
+  "Así investigamos con IA",
+  "Estas son nuestras herramientas",
+  "Formación en IA",
+  "La IA en nuestros currículos"
+ ],
  "historias": [
   {
    "titulo": "ALMA y el uso de IA para apoyar la revisión de citologías",
@@ -12,7 +18,7 @@
     "https://www.unbosque.edu.co/centro-informacion/bosque-contexto/alma-prototipo-inteligencia-artificial-mejoraria-lectura-citologias"
    ],
    "num": "01",
-   "tema": "Salud",
+   "grupo": "Estas son nuestras herramientas",
    "imagen": "img/historias/01.jpg",
    "imagen_fuente": "https://www.unbosque.edu.co/sites/default/files/2025-10/alma-inteligencia-artificial-deteccion-cancer-cervical-universidad-elbosque%20%281%29.png"
   },
@@ -26,7 +32,7 @@
     "https://www.unbosque.edu.co/sites/default/files/2025-08/6.%20Factor.pdf"
    ],
    "num": "02",
-   "tema": "Salud"
+   "grupo": "Estas son nuestras herramientas"
   },
   {
    "titulo": "Lab IAx y el desarrollo de soluciones de IA para la salud",
@@ -39,7 +45,7 @@
     "https://www.labiax.co/"
    ],
    "num": "03",
-   "tema": "Salud",
+   "grupo": "Estas son nuestras herramientas",
    "imagen": "img/historias/03.jpg",
    "imagen_fuente": "https://www.unbosque.edu.co/sites/default/files/2025-03/Relato%2520-%2520Lab%2520IAx.jpg"
   },
@@ -53,7 +59,7 @@
     "https://creacionycomunicacion.unbosque.edu.co/semilleros-de-investigacion"
    ],
    "num": "04",
-   "tema": "Creación"
+   "grupo": "Así investigamos con IA"
   },
   {
    "titulo": "Formación de la Biblioteca sobre uso responsable de la IA",
@@ -65,7 +71,7 @@
     "https://biblioteca.unbosque.edu.co/programa-integral-de-formacion-pif-para-la-investigacion/nivel-intermedio/uso-responsable-de-la"
    ],
    "num": "05",
-   "tema": "Formación"
+   "grupo": "Formación en IA"
   },
   {
    "titulo": "AcademIA y la formación en ciencia de datos e inteligencia artificial",
@@ -77,7 +83,7 @@
     "https://www.unbosque.edu.co/centro-informacion/noticias/cursos-inteligencia-artificial-ciencia-datos-bosque"
    ],
    "num": "06",
-   "tema": "Formación",
+   "grupo": "Formación en IA",
    "imagen": "img/historias/06.jpg",
    "imagen_fuente": "https://www.unbosque.edu.co/sites/default/files/2025-06/cursos-inteligencia-artificial-ciencia-datos-universidad-elbosque.png"
   },
@@ -91,7 +97,7 @@
     "https://www.unbosque.edu.co/sites/default/files/2025-10/Resultados%2Bproyectos%2Bfinales%2BUEB-COBOS%2B2025%2B%281%29.pdf"
    ],
    "num": "07",
-   "tema": "Salud"
+   "grupo": "Así investigamos con IA"
   },
   {
    "titulo": "La IA en la investigación de los semilleros de Ingeniería",
@@ -103,7 +109,7 @@
     "https://www.unbosque.edu.co/eventos-convocatorias/xvii-feria-semilleros-investigacion-ingenieria"
    ],
    "num": "08",
-   "tema": "Investigación"
+   "grupo": "Así investigamos con IA"
   },
   {
    "titulo": "Doctorado en Ciencia de Datos e Inteligencia Artificial",
@@ -115,7 +121,7 @@
     "https://www.unbosque.edu.co/programas-academicos/facultad-ciencias/doctorado-ciencia-datos-inteligencia-artificial"
    ],
    "num": "09",
-   "tema": "Formación",
+   "grupo": "La IA en nuestros currículos",
    "imagen": "img/historias/09.jpg",
    "imagen_fuente": "https://www.unbosque.edu.co/sites/default/files/2026-05/doctorado-en-ciencia-de-datos-e-inteligencia-artificial-carrucel.jpg"
   },
@@ -129,7 +135,7 @@
     "https://www.unbosque.edu.co/programas-academicos/facultad-educacion/maestria-innovacion-tecnologias-educacion"
    ],
    "num": "10",
-   "tema": "Formación",
+   "grupo": "La IA en nuestros currículos",
    "imagen": "img/historias/10.jpg"
   },
   {
@@ -142,7 +148,7 @@
     "https://www.unbosque.edu.co/educacion-continua/diplomado/inteligencia-artificial-desarrollo-medicamentos"
    ],
    "num": "11",
-   "tema": "Formación",
+   "grupo": "Formación en IA",
    "imagen": "img/historias/11.jpg",
    "imagen_fuente": "https://www.unbosque.edu.co/sites/default/files/2025-05/E-00936-cabezotes.jpg"
   },
@@ -156,7 +162,7 @@
     "https://www.unbosque.edu.co/programas-academicos/facultad-creacion-comunicacion/creacion-digital"
    ],
    "num": "12",
-   "tema": "Formación",
+   "grupo": "La IA en nuestros currículos",
    "imagen": "img/historias/12.jpg",
    "imagen_fuente": "https://www.unbosque.edu.co/sites/default/files/2025-02/DisenoDigitalElBosque32.png",
    "video": "img/historias/12.mp4",
@@ -174,7 +180,7 @@
     "https://www.unbosque.edu.co/centro-informacion/bosque-contexto/tesoro-quimbaya-reimaginado-inteligencia-artificial"
    ],
    "num": "13",
-   "tema": "Investigación",
+   "grupo": "Así investigamos con IA",
    "imagen": "img/historias/13.jpg",
    "imagen_fuente": "https://www.unbosque.edu.co/sites/default/files/2025-11/tesoro-quimbaya-inteligencia-artificial-universidad-elbosque.png"
   }

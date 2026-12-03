@@ -1,8 +1,8 @@
 """Importa data/Historias_IA_Bosque.docx y escribe web/data/historias.json para la vitrina.
 
 El documento trae un título, un párrafo de entrada y una historia por cada «Título 2»:
-sus párrafos de texto y, al final, los enlaces a la fuente. Aquí solo se agrega el tema
-de cada historia (para filtrar la vitrina), que el documento no trae.
+sus párrafos de texto y, al final, los enlaces a la fuente. Aquí solo se agrega el grupo
+de cada historia (los botones de la vitrina), que el documento no trae.
 
 Uso:  python3 pipeline/importar_historias.py
 """
@@ -15,12 +15,13 @@ DOCX = BASE / "data" / "Historias_IA_Bosque.docx"
 OUT = BASE / "web" / "data" / "historias.json"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
-# tema de cada historia según palabras de su título (el primero que coincide)
-TEMAS = [
-    ("Formación", r"formaci[oó]n|academia|doctorado|diplomado|medicamentos|pregrado|creaci[oó]n digital|educadores"),
-    ("Salud", r"citolog|im[aá]genes m[eé]dicas|salud|falla cardiaca"),
-    ("Creación", r"arquitectura"),
-    ("Investigación", r"investig|semilleros|grupos"),
+# grupo de cada historia en la vitrina: cada grupo es un botón que despliega sus tarjetas.
+# El documento no lo trae; si se agrega una historia nueva, hay que asignarla aquí.
+GRUPOS = [
+    ("Así investigamos con IA", ["04", "07", "08", "13"]),
+    ("Estas son nuestras herramientas", ["01", "02", "03"]),
+    ("Formación en IA", ["05", "06", "11"]),
+    ("La IA en nuestros currículos", ["09", "10", "12"]),
 ]
 
 
@@ -59,11 +60,11 @@ def descargar_imagenes():
         print(f"imagen {num}: {destino.stat().st_size // 1024} KB")
 
 
-def tema_de(titulo):
-    for tema, patron in TEMAS:
-        if re.search(patron, titulo, re.I):
-            return tema
-    return "Investigación"
+def grupo_de(num):
+    for grupo, nums in GRUPOS:
+        if num in nums:
+            return grupo
+    return None
 
 
 def main():
@@ -92,7 +93,9 @@ def main():
     descargar_imagenes()
     for i, h in enumerate(historias, 1):
         h["num"] = f"{i:02d}"
-        h["tema"] = tema_de(h["titulo"])
+        h["grupo"] = grupo_de(h["num"])
+        if not h["grupo"]:
+            print(f"la historia {h['num']} «{h['titulo']}» no tiene grupo: asígnela en GRUPOS"); sys.exit(1)
         if (IMG_DIR / f"{h['num']}.jpg").exists():
             h["imagen"] = f"img/historias/{h['num']}.jpg"
             if h["num"] in IMAGENES:
@@ -100,11 +103,9 @@ def main():
         if (IMG_DIR / f"{h['num']}.mp4").exists():
             h["video"] = f"img/historias/{h['num']}.mp4"
             h["video_poster"] = f"img/historias/{h['num']}-video.jpg"
-    OUT.write_text(json.dumps({"titulo": titulo, "intro": intro, "historias": historias}, ensure_ascii=False, indent=1), encoding="utf-8")
-    temas = {}
-    for h in historias:
-        temas[h["tema"]] = temas.get(h["tema"], 0) + 1
-    print(f"{len(historias)} historias {temas} → {OUT.relative_to(BASE)}")
+    OUT.write_text(json.dumps({"titulo": titulo, "intro": intro, "grupos": [g for g, _ in GRUPOS], "historias": historias}, ensure_ascii=False, indent=1), encoding="utf-8")
+    cuenta = {g: sum(h["grupo"] == g for h in historias) for g, _ in GRUPOS}
+    print(f"{len(historias)} historias {cuenta} → {OUT.relative_to(BASE)}")
 
 
 if __name__ == "__main__":

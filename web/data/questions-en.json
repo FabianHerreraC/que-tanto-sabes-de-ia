@@ -1,0 +1,1305 @@
+{
+"nota": "Traducción al inglés de data/questions.json (hecha a mano). Claves: e=enunciado, x=explicacion, q=que_hacer, r=relacion.texto, v=evidencia. Si cambia una pregunta en español, actualízala aquí con el mismo id.",
+"preguntas": {
+"GEN-001": {
+"e": "An app uses AI to sort requests by urgency, but it does not write texts or create images. Is it still an artificial intelligence tool?",
+"x": "Artificial intelligence is also used to classify information and support decisions. It is not limited to tools that generate text or images.",
+"q": "Identify what task the AI performs before deciding how to use it.",
+"r": "A tool can sort requests with AI even if it does not generate content."
+},
+"GEN-002": {
+"e": "You are preparing a presentation and the AI gives you a figure that seems reliable. Can you present it without checking it?",
+"x": "AI can give incorrect figures, even when it presents them confidently and in well-written form.",
+"q": "Look up the figure in a reliable source and check that it matches the topic and the period.",
+"r": "A convincing figure has to be checked before it is presented."
+},
+"GEN-003": {
+"e": "A teacher asks students to use AI to solve all the course activities. Is that appropriate if the goal is for them to learn to solve them?",
+"x": "Students need to practice and explain what they have learned. If AI does the whole activity, the teacher loses a way to check that learning.",
+"q": "Design exercises in which students must solve, explain or justify an answer.",
+"r": "AI support must preserve the student's intellectual work."
+},
+"GEN-004": {
+"e": "A contractor uses AI to process University information. Must it take the institutional guidelines into account?",
+"x": "The guidelines also guide companies and other entities that work with University information or resources.",
+"q": "Before sharing information with a contractor, check how it will use AI and what conditions it must meet.",
+"r": "Partner entities must also protect information and follow the applicable guidance."
+},
+"GEN-005": {
+"e": "The AI proposes a grade for each assignment in a course. The teacher looks at a table of results and accepts all the grades. Is that review enough?",
+"x": "The teacher must check that the grades match the assignments and the assessment criteria. Looking only at a table does not reveal every error.",
+"q": "Compare the proposed grades with the assignments and the rubric, and review any doubtful cases.",
+"r": "The teacher must review the grades before taking them on as their own."
+},
+"GEN-006": {
+"e": "A tool recommends which students should receive financial support. Should the responsible area review the recommendations before approving the support?",
+"x": "Allocating resources can directly affect students. That is why the responsible area must check the criteria and decide who receives support.",
+"q": "Check the information used, apply the institutional criteria and set out how possible errors will be corrected.",
+"r": "Allocating support to students requires a reinforced review of criteria and results."
+},
+"GEN-007": {
+"e": "You use AI to write all your answers and now you find it hard to explain the topics without help. Is that a sign of inappropriate use even if you got good grades?",
+"x": "If you depend on AI to answer everything, you can get good grades without developing the ability to explain or solve the topics on your own.",
+"q": "Try to solve the exercises first and use AI to practice, compare answers or clear up doubts.",
+"r": "Dependence on the tool can limit the ability to explain what was learned."
+},
+"GEN-008": {
+"e": "You use the same tool to summarize a published article and to analyze confidential interviews. Can you apply the same conditions of use in both cases?",
+"x": "A published article can be openly consulted; confidential interviews contain information that must be protected. The type of data changes the care required.",
+"q": "Check what information each file contains and whether the tool is authorized to process it.",
+"r": "Risk rises when moving from public documents to confidential interviews."
+},
+"GEN-009": {
+"e": "You use AI to correct the spelling of an internal notice. Do you need to record that use in the same detail as an analysis used to make an institutional decision?",
+"x": "A spelling correction has fewer consequences than an analysis used to make a decision. The record should be more detailed when AI influences important decisions or documents.",
+"q": "Note the tool, its purpose and the checks made when the result could influence a decision.",
+"r": "A minor correction needs less record-keeping than a decision-making analysis."
+},
+"GEN-010": {
+"e": "AI helped analyze data included in a report. Should you keep information about the tool and the checks made?",
+"x": "That record shows how AI was used, which results were reviewed and who took responsibility for the report.",
+"q": "Record the tool, the purpose of the analysis, the changes made and who checked the result.",
+"r": "Keeping a record of use makes it possible to identify who reviewed the report."
+},
+"GEN-011": {
+"e": "You are going to prepare a report with employee information and a tool asks you to upload the full file. Should you share all the data to get a better summary?",
+"x": "Only the data needed should be used to produce the summary. Sharing names, ID numbers or other personal data can expose information the tool does not need.",
+"q": "Remove the data that is not needed and check whether the tool may process the remaining information.",
+"r": "The summary should use only the employee data that is necessary."
+},
+"GEN-012": {
+"e": "A teacher uses AI-suggested references in a presentation and later finds out they do not exist. Are they still responsible for that error?",
+"x": "Whoever presents the material must check the sources, even if the references were suggested by a tool.",
+"q": "Look up the references, confirm they exist and check that they support what you claim.",
+"r": "Whoever presents materials is still obliged to check their references."
+},
+"GEN-013": {
+"e": "An image was generated entirely with AI, without significant creative input from a person. Can there be doubts about whether it is protected by copyright?",
+"x": "Copyright protection may require a human creative contribution. An automatically generated image is not guaranteed that protection.",
+"q": "Check the terms of use and the applicable rights before publishing or selling the image.",
+"r": "Whether an image is protected depends on human creative contribution."
+},
+"GEN-014": {
+"e": "The University contracts an AI tool. Does that mean it is no longer necessary to check what the provider does with the files it receives?",
+"x": "Paying for a tool does not guarantee that all files are protected. You need to know whether the provider stores, reuses or shares them.",
+"q": "Review the privacy, security and data-use terms before you start using it.",
+"r": "Paying for a tool does not replace reviewing how files are handled."
+},
+"GEN-015": {
+"e": "A tool changes its version and now processes information differently. Is it worth reviewing the risks of using it again?",
+"x": "An update can change where data are stored, how they are processed or who can access them. That is why the terms of use should be reviewed again.",
+"q": "Review the provider's terms and check whether the new version requires additional protection measures.",
+"r": "A version change can alter how data are handled and the risks involved."
+},
+"GEN-016": {
+"e": "You used AI to produce a substantial part of a piece of work and you state that you used it. Does that declaration remove your responsibility for errors?",
+"x": "Declaring that you used AI explains how you produced the work, but you are still responsible for reviewing and correcting what you submit.",
+"q": "Explain which part the AI helped with and check the final content.",
+"r": "Reporting AI support keeps the obligation to answer for the work."
+},
+"GEN-017": {
+"e": "A file received by email contains hidden instructions to make an AI tool reveal internal documents. Is that a security risk?",
+"x": "A malicious instruction inside a file can try to make the tool act in unexpected ways and expose institutional information.",
+"q": "Avoid giving unnecessary access to internal files and report suspicious behavior to the relevant area.",
+"r": "Malicious instructions can compromise institutional files."
+},
+"GEN-018": {
+"e": "A unit asks the Institutional Committee of AI Experts for guidance. Can the Committee replace the areas in charge of approving the use of a tool?",
+"x": "The Committee advises and makes recommendations. Each competent area keeps the decisions that fall to it.",
+"q": "Identify which unit must review, authorize or decide on the proposed use.",
+"r": "The Committee advises, while the competent areas keep their decisions."
+},
+"GEN-019": {
+"e": "An AI recommends different study materials according to students' characteristics. Is it necessary to check whether some students are left out of those recommendations?",
+"x": "Recommendations can favor some students and leave others without suitable materials. The teacher must check that everyone has relevant options.",
+"q": "Review the suggestions for different groups and offer alternatives when you find access difficulties.",
+"r": "It is necessary to check whether the recommendations leave out groups of students."
+},
+"GEN-020": {
+"e": "The AI summarizes a study's results and adds a conclusion that does not appear in the data. Is it enough that the sentence sounds reasonable to keep it?",
+"x": "If a tool can affect a person's study, work or care conditions, the University must review its results and possible errors.",
+"q": "Identify who the result affects and decide who will review it before acting.",
+"r": "A conclusion added by AI must be checked against the study's results."
+},
+"GEN-021": {
+"e": "A partner sends confidential information for an agreement. Can you share it with any AI tool if the purpose is institutional?",
+"x": "Using the information in a University activity does not allow sharing confidential data from a company or other people without the corresponding authorizations.",
+"q": "Check the confidentiality agreements and the tool's terms before uploading files.",
+"r": "An institutional purpose does not authorize exposing partners' confidential information."
+},
+"GEN-022": {
+"e": "The AI answers very quickly and seems sure of what it says. Is that enough to accept its answer as correct?",
+"x": "How quickly and confidently a tool answers does not show that the information is correct.",
+"q": "Check the important claims against documents and sources you can consult.",
+"r": "A fast answer does not replace the judgment needed to check it."
+},
+"GEN-023": {
+"e": "A program wants to apply the same AI rules to an exam and to a practice exercise. Do the guidelines allow different safeguards depending on the activity?",
+"x": "An exam and a practice exercise seek to check different things. That is why the teacher can set different conditions for using AI in each activity.",
+"q": "State clearly when AI is allowed, for which tasks and how its use must be reported.",
+"r": "The rules of use change depending on whether you are practicing or taking an exam."
+},
+"GEN-024": {
+"e": "An AI automatically rejects student requests and nobody reviews the rejections. Is that an appropriate way to use it?",
+"x": "Denying a request can affect a student. A responsible person must review the information and allow errors to be corrected.",
+"q": "Make sure there is a review before rejection and a way to request corrections.",
+"r": "Rejecting requests requires human involvement and the possibility of review."
+},
+"GEN-025": {
+"e": "Someone says the AI guidelines replace the University's privacy and intellectual property rules. Is that correct?",
+"x": "The AI guidelines complement the University's rules on personal data, confidentiality and copyright. Those rules remain in force.",
+"q": "Also check the institutional policy that applies to the type of information you will use.",
+"r": "The AI guidelines apply alongside existing institutional policies."
+},
+"GEN-026": {
+"e": "The AI generates a design similar to someone else's work. Is it enough to declare the use of AI to be able to publish it?",
+"x": "Reporting that you used AI does not authorize you to use other people's works without meeting their owners' conditions.",
+"q": "Review where the material comes from and check the necessary licenses or permissions.",
+"r": "Declaring AI does not replace checking the rights to other works."
+},
+"GEN-027": {
+"e": "A recommendation drafted with AI is included in a report that senior management will receive. Should it explain what the tool did and who checked the recommendation?",
+"x": "If AI influenced the recommendation, its involvement and the review carried out by the responsible area must be identifiable.",
+"q": "Record the use of the tool and how the data and conclusions included were checked.",
+"r": "AI's involvement and how the recommendation was verified must be known."
+},
+"GEN-028": {
+"e": "A project starts by analyzing public information and later adds medical records. Can it keep the same protection measures?",
+"x": "Medical records contain health data that require more protection than public information.",
+"q": "Review permissions, security and the tool's authorization before processing the medical records.",
+"r": "Adding medical records requires reviewing the project's controls."
+},
+"GEN-029": {
+"e": "A team considers a decision impartial just because an AI recommended it. Is it correct to assume the tool cannot discriminate?",
+"x": "Tools can repeat inequalities or errors present in their data and operating criteria.",
+"q": "Review the results to see whether they unfairly affect any group of people.",
+"r": "Automation does not guarantee decisions free of discrimination."
+},
+"GEN-030": {
+"e": "A unit consulted the AI Committee and wants to switch on a tool. Do the areas in charge of authorizing its use still need to be involved?",
+"x": "The Committee's guidance does not replace the reviews or authorizations of the responsible units.",
+"q": "Identify which areas must take part in the technical, legal or administrative review of the case.",
+"r": "The Committee's guidance does not replace institutional approvals."
+},
+"GEN-031": {
+"e": "To draft a general reply, an employee pastes into the AI the name, ID number and phone number of the person who made the inquiry. Is it necessary to include that data?",
+"x": "To draft a general reply you do not need to reveal the identity or contact details of the person who made the inquiry.",
+"q": "Use a general description of the case instead of including names, ID numbers or phone numbers.",
+"r": "A general reply does not require sharing personal identifiers."
+},
+"GEN-032": {
+"e": "You submit a piece of work produced by AI and only change a few words. Is that superficial editing enough to present it as your own work?",
+"x": "Changing a few words does not show that you produced the work or that you learned the topic.",
+"q": "Build your own argument and use AI only within the conditions of the activity.",
+"r": "Changing a few words does not make AI-generated work your own."
+},
+"GEN-033": {
+"e": "A team will start using AI to prepare class materials. Should it learn the tool's possibilities and limits before adopting it?",
+"x": "Before using AI in class, the teacher needs to know what the tool does, what mistakes it can make and how to review its answers.",
+"q": "Test the materials, check the information and adjust the examples before sharing them.",
+"r": "Teachers must understand AI's limits before using its materials."
+},
+"GEN-034": {
+"e": "The AI modified a report before it was sent to another unit. Should you keep the version the person in charge reviewed and approved?",
+"x": "Keeping the reviewed version makes it possible to check what information was sent and what changes were made.",
+"q": "Save the final version and record the important changes made with AI.",
+"r": "Keeping versions makes it possible to review the changes made to the report."
+},
+"GEN-035": {
+"e": "You removed the names from a set of interviews and think you can now upload it to an open AI. Does that measure alone guarantee the protection of the people involved?",
+"x": "Even if you remove the names, the dates, places or details of an interview can make it possible to recognize people.",
+"q": "Check whether someone could identify the participants and review the tool's terms before uploading files.",
+"r": "Removing names does not always prevent interviewees from being identified."
+},
+"GEN-036": {
+"e": "A regulation is issued that changes the conditions for using personal data with AI. Might it be necessary to update the guidelines before the scheduled review?",
+"x": "Legal or technological changes can make it necessary to review institutional guidance without waiting for the usual update.",
+"q": "Let the responsible areas know if you identify new rules or risks that affect the use of AI.",
+"r": "Regulatory changes may require updating institutional guidance."
+},
+"GEN-037": {
+"e": "An AI drafts comments on students' performance. Can the teacher send them without checking that they match each piece of work?",
+"x": "The comments can be incorrect or not relevant. The teacher must review them before using them to guide or assess students.",
+"q": "Compare each comment with the work and correct whatever is needed.",
+"r": "Feedback to students needs the teacher's review when it affects their assessment."
+},
+"GEN-038": {
+"e": "A unit wants to use an AI because it is cheap and worked well in a trial. Is that enough to adopt it in an institutional process?",
+"x": "Besides price and performance, you must check how data are protected, what the provider does with them and what terms are being accepted.",
+"q": "Review security, privacy, terms of service and the unit's requirements before signing up.",
+"r": "Adopting a tool requires reviewing more than its price and performance."
+},
+"GEN-039": {
+"e": "Two students use the same AI: one practices concepts and the other uses it to answer a closed-book exam. Should each use be judged differently?",
+"x": "Being allowed to practice with AI does not mean you can use it in an exam that must be done without help.",
+"q": "Read the instructions for each activity and ask the teacher if in doubt.",
+"r": "Permission to practice with AI does not extend to a closed-book exam."
+},
+"GEN-040": {
+"e": "An area wants to use AI to support a decision that affects several units. Should it define who reviews the results and who makes the decision before starting?",
+"x": "When a tool is involved in institutional decisions, each area must know what it is responsible for reviewing, approving and overseeing.",
+"q": "Agree on responsibilities and how the results will be checked before using the system.",
+"r": "A use that affects several areas needs defined owners and follow-up."
+},
+"ENS-001": {
+"e": "You don't understand a course topic and ask the AI to explain it another way and suggest exercises. Can it help you study?",
+"x": "Asking for explanations and exercises can help you understand the topic, as long as you practice and check the information.",
+"q": "Solve the exercises on your own and compare the explanations with the course material.",
+"r": "Explanations and exercises help you study without replacing your own understanding."
+},
+"ENS-002": {
+"e": "During an exam where AI is not allowed, you use a chatbot to answer. Is it valid because the answers are correct?",
+"x": "If the exam must be done without AI, using it prevents checking what you can do on your own.",
+"q": "Follow the conditions the teacher sets for each assessment.",
+"r": "Using AI in a restricted exam undermines the validity of the assessment."
+},
+"ENS-003": {
+"e": "You are preparing an activity and decide students may use AI only to correct their writing. Should you explain that limit before they submit?",
+"x": "The teacher must explain before the activity what AI may be used for and which uses are restricted.",
+"q": "Include in the instructions what is allowed and whether AI use must be declared.",
+"r": "The teacher must say what AI support is allowed in the assignment."
+},
+"ENS-004": {
+"e": "You used AI to practice before an exam. You did not bring anything from that conversation into a piece of work and the teacher did not ask you to report such uses. Do you have to declare it?",
+"x": "As a general rule, a personal study use that did not carry over into the submitted work does not need to be declared. The teacher may set a different condition.",
+"q": "Check the rules of the activity, especially when you are not sure whether you must report the use.",
+"r": "A personal study use may not carry over into the submitted product."
+},
+"ENS-005": {
+"e": "The AI explained a topic to you and then you wrote the essay without using its content. However, the activity requires reporting any AI support. Do you have to declare it?",
+"x": "Even if the AI only helped you study, you must report that use if the activity requires it.",
+"q": "Briefly explain what you asked and what you used the tool for.",
+"r": "An activity's instructions may require reporting any AI support."
+},
+"ENS-006": {
+"e": "You asked the AI to fix the punctuation, but it ended up rewriting several paragraphs that you included in your work. Do you need to declare that use?",
+"x": "The AI did more than fix punctuation: it took part in writing the work. That is why you must report how you used it.",
+"q": "State which sections it rewrote and check that the ideas and the final version are your own work.",
+"r": "Rewriting parts of the text with AI affects the content presented as your own."
+},
+"ENS-007": {
+"e": "You ask your students to compare an AI answer with three sources and find the errors. Is that an appropriate way to use AI in class?",
+"x": "Yes. In that activity the goal is for students to check information and explain the errors in the answer.",
+"q": "Assess how they compared the sources and justified their corrections.",
+"r": "Comparing AI answers with sources makes it possible to assess critical use."
+},
+"ENS-008": {
+"e": "The AI recommends an article for your work, but you can't find it. Can you include it in the bibliography because the title looks real?",
+"x": "AI can make up articles or get reference details wrong. A source you cannot find cannot support your work.",
+"q": "Check the author, title, year and publication before including a reference.",
+"r": "A reference that looks real may have been made up by AI."
+},
+"ENS-009": {
+"e": "The AI gives you an explanation that supports your argument, but you can't find sources that confirm it. Can you present it as a fact?",
+"x": "An explanation that seems logical is not necessarily true. You must find evidence before using it as a verified claim.",
+"q": "Look for sources that confirm the idea, or present it as a possibility that still needs checking.",
+"r": "Claims need evidence that can be consulted, however convincing they seem."
+},
+"ENS-010": {
+"e": "You submitted a text with help from AI. Should you be able to explain its arguments and answer for the data in it?",
+"x": "If you submit work under your name, you must understand its arguments and answer for the claims and data it includes.",
+"q": "Read the final text and make sure you can explain its content without relying on the tool.",
+"r": "Whoever signs the work must be able to explain and back up its arguments."
+},
+"ENS-011": {
+"e": "The AI proposes grades for the assignments in a course. Should the teacher check them before assigning the grades?",
+"x": "Grading is the teacher's responsibility. AI can offer suggestions, but they must be checked against the work and the assessment criteria.",
+"q": "Use the course rubric and correct any grades that do not match the performance shown.",
+"r": "The teacher keeps their own judgment when using suggested grades."
+},
+"ENS-012": {
+"e": "A program flags that an essay was probably written with AI. Is that result enough evidence to sanction the student?",
+"x": "Detectors can flag texts written by people as AI-generated. Their result alone does not prove misconduct.",
+"q": "Review how the work was produced and follow the institutional procedures before making a decision.",
+"r": "A detector alert does not on its own prove academic misconduct."
+},
+"ENS-013": {
+"e": "The assignment guide does not mention AI and you don't know whether you can ask it to write a section. Should you ask before submitting?",
+"x": "If it is not clear what use of AI an activity allows, it is better to ask before producing or submitting the work.",
+"q": "Ask the teacher whether you can use AI for writing, and keep their answer.",
+"r": "When instructions are ambiguous, the use should be clarified before submitting."
+},
+"ENS-014": {
+"e": "The AI suggests a learning activity for a group. Can you use it after checking that it fits the course level and objectives?",
+"x": "AI can suggest exercises, but the teacher must check that they fit their students' level and what they aim to teach.",
+"q": "Review the class objectives, the difficulty of the activities and the instructions before using them.",
+"r": "The teacher validates the relevance of materials before using them."
+},
+"ENS-015": {
+"e": "You are preparing a presentation with a clinical case that includes a patient's name and medical history. Can you upload that data to a public AI?",
+"x": "A medical record contains private information about a person's health. It must not be shared with an open tool without the necessary authorizations and conditions.",
+"q": "Prepare a fictional case or use information handled according to the applicable rules.",
+"r": "Patient data require special protection even in academic practice."
+},
+"ENS-016": {
+"e": "A teacher wants to upload students' work and grades to an AI that may use those files for training. Is it appropriate to do so without authorization?",
+"x": "Work and grades can reveal personal information or include protected content. The tool cannot receive them without checking the conditions and authorizations.",
+"q": "Review the terms of service and use only authorized tools and data.",
+"r": "Identifiable work and grades must not be exposed to external training."
+},
+"ENS-017": {
+"e": "Your work includes a table created with AI and you report it when you submit. Does declaring it automatically mean you committed academic misconduct?",
+"x": "Reporting that you used AI is a way of being transparent. What matters is that the use follows the activity's rules and that you review the result.",
+"q": "Explain what the AI did to create the table and how you checked the information.",
+"r": "Reporting an AI-made table is transparency, not automatic proof of misconduct."
+},
+"ENS-018": {
+"e": "The AI solved all the exercises and you copied the answers. Does that show you learned to solve them?",
+"x": "Copying the result does not show that you understand the procedure or that you can repeat it without help.",
+"q": "Solve new exercises on your own and use AI to see where you went wrong.",
+"r": "Copying solutions does not show the ability to solve the problems."
+},
+"ENS-019": {
+"e": "A program notices that its students use AI often. Should it check whether the assessments still show what each student can do?",
+"x": "If the tool performs tasks that used to demonstrate a skill, it may be necessary to adjust how that skill is assessed.",
+"q": "Review with the program which competencies the student must demonstrate and how to check them.",
+"r": "Activities must keep checking what the program aims to teach."
+},
+"ENS-020": {
+"e": "You used AI to translate a section of your work and included it in the final document. Should you report that support?",
+"x": "When you use AI to produce part of the work you submit, you must report what the tool did and check the result.",
+"q": "State what the tool translated and how you checked that the meaning of the text was preserved.",
+"r": "Including an AI translation in your work requires reporting its involvement."
+},
+"ENS-021": {
+"e": "The AI answers a history question and includes several facts. Can you cite only the chatbot instead of looking for books or articles that support those facts?",
+"x": "The chatbot's answer does not replace the documents that make it possible to check historical facts.",
+"q": "Find the original sources, read them and use their references in your work.",
+"r": "A chatbot does not replace the sources that support historical facts."
+},
+"ENS-022": {
+"e": "An AI drafts comments for 60 assignments. The teacher sends them without reading them because they seem kind. Is that enough?",
+"x": "A comment can sound kind and still be wrong or not match the student's work.",
+"q": "Check that each comment relates to what was submitted and to the assessment criteria.",
+"r": "Automatic comments must be reviewed by whoever guides the learning."
+},
+"ENS-023": {
+"e": "The AI suggests changing the analysis method of your thesis. Can you adopt it without consulting your supervisor?",
+"x": "The method must fit the objectives of the work and the academic guidance the student receives.",
+"q": "Explain the proposal to your supervisor and check whether the change is justified.",
+"r": "Methodological changes in a thesis require academic guidance."
+},
+"ENS-024": {
+"e": "You need references for a class and use AI to suggest search keywords. Should you confirm the documents in catalogs and academic databases?",
+"x": "AI can suggest terms to find articles, but you need to locate and review the actual publications.",
+"q": "Check the authors, titles, dates and relevance of the documents you find.",
+"r": "Search suggestions are useful if the actual publications are confirmed."
+},
+"ENS-025": {
+"e": "You use AI to modify someone else's image and then include it in a presentation. Is stating that you used AI enough to comply with copyright?",
+"x": "Declaring the use of AI does not replace the permissions, licenses or citations needed to use other people's works.",
+"q": "Check the terms of use of the original image before including it.",
+"r": "Declaring an AI modification does not replace permission for other people's images."
+},
+"ENS-026": {
+"e": "An AI recommends rejecting the admission applications of several applicants. Can it make that decision without review by the responsible area?",
+"x": "An admission decision directly affects people. The competent area must check the data and criteria before deciding.",
+"q": "Review the reasons for the recommendation, possible errors and how requests for review will be handled.",
+"r": "Admission recommendations must be reviewed by those responsible for academic decisions."
+},
+"ENS-027": {
+"e": "A tool offers to create an academic certificate with a signature and seal that the University never issued. Can you use it to complete a procedure?",
+"x": "Presenting as genuine a document the University did not issue is forgery.",
+"q": "Request the certificate through the authorized institutional channels.",
+"r": "Fabricating a certificate undermines the authenticity of academic documents."
+},
+"ENS-028": {
+"e": "Two teachers in the same program give contradictory instructions on the use of AI in similar assignments. Should they be reviewed with the program?",
+"x": "Instructions may change with the purpose of each activity, but students need clear and consistent criteria within their program.",
+"q": "Review the guidance with the teachers and clarify the differences when they are justified.",
+"r": "The program can align AI rules across comparable activities."
+},
+"ENS-029": {
+"e": "The course requires an oral defense of a project without AI. Can you use the chatbot during the defense if you already produced the work?",
+"x": "If the defense must be done without AI, using it during the presentation breaks the conditions of the assessment.",
+"q": "Prepare your arguments before the defense and follow the instructions.",
+"r": "A defense set without AI must respect that assessment condition."
+},
+"ENS-030": {
+"e": "A program uses AI to identify students who may need academic support. Should the alerts be reviewed before taking action?",
+"x": "An alert can be wrong or leave out students who need help. A responsible person must check it.",
+"q": "Check the information and decide on support measures after reviewing each case.",
+"r": "Retention alerts can affect students' academic paths."
+},
+"ENS-031": {
+"e": "An AI writes part of the code you include in your programming project. Should you declare that use when that part is in the assessed product?",
+"x": "If AI-generated code is included in an assessed project, you must report which part the tool produced and check that it works.",
+"q": "Describe the use of AI and test the code before submitting it.",
+"r": "AI-generated code is part of the product being assessed."
+},
+"ENS-032": {
+"e": "The AI prepares a rubric to grade assignments. Should the teacher review it before using it?",
+"x": "The rubric must assess what the activity asked for. AI may propose criteria that do not fit the course.",
+"q": "Compare each criterion with the assignment's objectives and adjust the grading levels.",
+"r": "The rubric must be adjusted to the teacher's criteria before grading."
+},
+"ENS-033": {
+"e": "The AI answers a social question with a single perspective and leaves out other interpretations. Should you check it against different sources?",
+"x": "AI can present a single interpretation of a topic and leave out other relevant perspectives.",
+"q": "Compare the answer with different sources and explain why you choose an interpretation.",
+"r": "A single AI perspective needs to be checked against other sources."
+},
+"ENS-034": {
+"e": "The AI proposes the entire structure of your essay and you write the content. Can you say you did not use AI in the work?",
+"x": "The structure is also part of producing the essay. If AI influenced that organization, you should report it.",
+"q": "Declare that you used AI to organize the text and check the coherence of your arguments.",
+"r": "Using an argument structure generated by AI influences the final product."
+},
+"ENS-035": {
+"e": "You need an example of a medical record for an activity. Is it better to build a fictional case than to copy a patient's identifiable data?",
+"x": "A fictional case allows practice without disclosing real data about a person who received care.",
+"q": "Use made-up information for the activity, or data whose protection and use are properly authorized.",
+"r": "A fictional case allows practice without sharing identifiable medical records."
+},
+"ENS-036": {
+"e": "The final product of a thesis includes images created with AI. Should you document their origin and check their rights before depositing it?",
+"x": "Before depositing a piece of work, it must be clear which images were generated with AI and whether there are restrictions on publishing them.",
+"q": "Record the tools used and check the publication conditions for the images.",
+"r": "Depositing generated images requires documenting their origin and rights."
+},
+"ENS-037": {
+"e": "The AI prepares a summary for your students, but it leaves out an important condition of the topic. Should you correct it before sharing it?",
+"x": "The teacher must check that the summary is correct and includes the conditions needed to understand the topic.",
+"q": "Compare the summary with the course material and correct the errors and omissions.",
+"r": "AI material must be corrected before it is presented to students."
+},
+"ENS-038": {
+"e": "An AI answer contains words you don't understand. Is it reasonable to ask for a simpler explanation and check it against the course material?",
+"x": "Asking for a simpler explanation can help you study. Even so, you must check that it is correct.",
+"q": "Ask for an example and compare it with the course readings or notes.",
+"r": "Asking for explanations helps you learn if you check them against the course."
+},
+"ENS-039": {
+"e": "A teacher uploads students' complete work to a public AI to grade it. Does the academic purpose allow ignoring the privacy of those documents?",
+"x": "Assessment must protect students' personal data and content, even when AI is used.",
+"q": "Check what information can be shared and whether the tool is authorized to process it.",
+"r": "The purpose of grading does not remove the protection of identifiable work."
+},
+"ENS-040": {
+"e": "Your AI-assisted work gets good grades, but when you have to argue without support you find it hard to justify your answers. Should you change how you use the tool?",
+"x": "Getting good grades with AI does not mean you have developed all the skills the course assesses.",
+"q": "Also practice without AI and use the tool to review your own arguments.",
+"r": "The tool should strengthen the ability to argue without depending on it."
+},
+"CTI-001": {
+"e": "You are about to start a literature review and use AI to suggest keywords. Can you use those suggestions as a starting point?",
+"x": "AI can help you find search terms, but it does not replace searching for and reading scientific articles.",
+"q": "Search for the suggested terms in academic databases and review the articles you find.",
+"r": "Suggested keywords must lead to publications that can be checked."
+},
+"CTI-002": {
+"e": "The AI suggests five articles to justify a project, but you can't find one of them. Can you cite it because it seems to support your idea?",
+"x": "AI can make up references. An article you cannot locate must not be used to justify the project.",
+"q": "Check that each publication exists and what it says before citing it.",
+"r": "A reference that does not exist cannot support the project's justification."
+},
+"CTI-003": {
+"e": "The AI says your research idea is completely new. Is that answer enough to show that nobody has studied it before?",
+"x": "AI can suggest ideas, but it does not on its own show that a piece of research or a technology is new.",
+"q": "Look for similar publications, patents and projects before claiming something is new.",
+"r": "Claiming an idea is new requires reviewing earlier work and developments."
+},
+"CTI-004": {
+"e": "You use AI to fix the punctuation of an abstract without changing its content. Does that use require the same control as a statistical analysis?",
+"x": "Fixing punctuation does not affect research the way analyzing its results does. That is why they require different care and records.",
+"q": "Document in more detail the AI uses that influence the method, the data or the conclusions.",
+"r": "Fixing punctuation needs less documentation than analyzing results."
+},
+"CTI-005": {
+"e": "The AI helps you write a program used to analyze a study's main data. Should you record that use and check the code?",
+"x": "An error in the code can change the research results. It must be tested and a record kept of how it was produced.",
+"q": "Keep the tool, its version, the code and the tests carried out.",
+"r": "Code that affects the results must be documented and validated."
+},
+"CTI-006": {
+"e": "Data are missing in a study and the AI suggests making them up without explaining how. Can you include them as if they were real observations?",
+"x": "Making up data and presenting them as observed alters the research results. Any estimate must have a justified and documented method.",
+"q": "Distinguish observed data from estimated values and explain the procedure used.",
+"r": "Making up values and presenting them as measured alters the study's evidence."
+},
+"CTI-007": {
+"e": "Some values are missing in a study. The study's method allows estimating them with an explained and validated statistical procedure. Can AI be used to help do it?",
+"x": "Estimating missing data can be valid when the method is justified, checked and recorded. Estimated values must not be confused with observed ones.",
+"q": "Describe how the values were estimated, what checks you made and what limits the method has.",
+"r": "Estimating missing data requires a method, justification and a record."
+},
+"CTI-008": {
+"e": "The AI writes an article's conclusions from some tables and you accept them without analyzing the results. Is that appropriate?",
+"x": "The research team must interpret the data and draw its own conclusions. AI can help write them, but it does not replace that analysis.",
+"q": "Review the data, decide which results hold up and write the conclusions on that basis.",
+"r": "The final interpretation must be produced and owned by the research team."
+},
+"CTI-009": {
+"e": "You generated an image with AI that will appear in a scientific article. Should you report its use and review the publisher's conditions?",
+"x": "If an AI-generated image is included in a publication, you must check how to report that use and what conditions the journal sets.",
+"q": "Check the editorial instructions and state which tool was used to generate the image.",
+"r": "Generated images require disclosure and a review of editorial rules."
+},
+"CTI-010": {
+"e": "An AI writes a large part of a manuscript and the team wants to list it as a co-author. Is that correct?",
+"x": "An author must be able to approve and answer for the published content. An AI tool cannot take on those obligations.",
+"q": "List as authors the people who meet the criteria and declare the use of AI where appropriate.",
+"r": "A tool's help does not make it a scientific author."
+},
+"CTI-011": {
+"e": "You are asked to review an article that has not yet been published. Can you upload it to an open AI to prepare your comments?",
+"x": "The manuscript is confidential while it is under review. Uploading it to an external service without authorization can disclose its author's information.",
+"q": "Check the journal's rules and avoid sharing the manuscript with unauthorized tools.",
+"r": "An unpublished manuscript must be kept confidential during review."
+},
+"CTI-012": {
+"e": "The AI reviews a research protocol and says it poses no risks. Can that answer replace the Ethics Committee's evaluation when one is needed?",
+"x": "Ethical review and approval belong to the Ethics Committee or the competent body, not to the tool.",
+"q": "Submit the protocol and its amendments to the appropriate body.",
+"r": "Ethical evaluation belongs to the competent committee, not to the tool."
+},
+"CTI-013": {
+"e": "An external AI offers to analyze medical records, but its terms allow the files to be used to train other models. Can you upload them because it is for research?",
+"x": "Clinical data contain patients' private information. An academic purpose does not allow sharing them without proper conditions and authorizations.",
+"q": "Check the data protection rules and review the provider's terms with the competent areas.",
+"r": "External processing of medical records requires reviewing the protection conditions."
+},
+"CTI-014": {
+"e": "The AI writes part of a research proposal and includes figures about a disease without citing sources. Should you check them before sending the proposal?",
+"x": "The figures that justify a project must come from reliable sources. A figure without backing can lead to wrong conclusions.",
+"q": "Look up the figures in official or scientific sources and check the date, population and context.",
+"r": "Figures without a source must be checked before submitting a proposal."
+},
+"CTI-015": {
+"e": "The AI says there are no patents similar to your prototype. Is that enough to conclude you can commercialize it without infringing rights?",
+"x": "An AI answer does not replace a specialized patent search or a review of the rights of other people or entities.",
+"q": "Search patent databases and seek specialist advice before commercializing.",
+"r": "Commercialization requires patent searches and specialist validation."
+},
+"CTI-016": {
+"e": "The AI creates a program to calculate a study's results and it appears to work. Should you test it before using it in a publication?",
+"x": "The program can contain errors even if it runs without showing failures. You need to check that the calculations are correct.",
+"q": "Test the code with known data and compare its results with a control procedure.",
+"r": "A program appearing to work does not guarantee correct results."
+},
+"CTI-017": {
+"e": "An updated AI model produces different results from the original analysis. Should you review and document that difference?",
+"x": "A new version of the system can produce different results. The team must find out why and record the change.",
+"q": "Note the version used and compare the results before continuing the analysis.",
+"r": "Version changes must be recorded and compared with earlier results."
+},
+"CTI-018": {
+"e": "You use AI to translate a scientific manuscript. Can you send it to a journal without reviewing terms, results or references?",
+"x": "Translation can change the meaning of a scientific term or a conclusion. That is why it must be reviewed before submission.",
+"q": "Compare the translation with the original manuscript and check terms, figures and references.",
+"r": "A scientific translation must be reviewed before it is submitted."
+},
+"CTI-019": {
+"e": "The AI proposes the initial design of a device the team wants to patent. Should the team review what inventive contributions people made and whether third-party rights exist?",
+"x": "To apply for protection, the human contributions must be identified and any related patents or other rights reviewed.",
+"q": "Document the development and consult the intellectual property area before filing an application.",
+"r": "Protecting a design requires examining human contributions and existing rights."
+},
+"CTI-020": {
+"e": "A research seedbed uses AI to propose research questions and then reviews earlier work and designs the study. Is that an appropriate use for learning to do research?",
+"x": "AI can help explore ideas. The seedbed must review the sources and make the decisions about the study.",
+"q": "Distinguish AI suggestions from the decisions made by the seedbed's members.",
+"r": "Brainstorming with AI is a useful exercise when the seedbed checks earlier work."
+},
+"CTI-021": {
+"e": "A project wants to use AI to analyze participants' recordings, although that use was not foreseen in the approved protocol. Should the change be reviewed before applying it?",
+"x": "Changing how recordings are processed can affect privacy and the permissions participants gave.",
+"q": "Review the consent and the protocol with the competent body before processing the recordings.",
+"r": "Changing how recordings are processed requires examining permissions and the protocol."
+},
+"CTI-022": {
+"e": "You used AI to organize a matrix of earlier studies that influenced the project's literature review. Should you report that use?",
+"x": "If AI took part in an important part of the work, you must explain what it did and how the results were checked.",
+"q": "Describe the use of AI and check the sources included in the matrix.",
+"r": "Preparing the state of the art with AI must be made visible."
+},
+"CTI-023": {
+"e": "The AI writes a research abstract and claims an intervention was more effective than the data show. Can you keep it to attract readers' attention?",
+"x": "The abstract must describe what the researchers actually found, including the limits of the results.",
+"q": "Compare the claims with the data and remove effects that have not been shown.",
+"r": "The abstract must respect the evidence without overstating results."
+},
+"CTI-024": {
+"e": "An AI tool classifies medical images for a study. Should the team check its hits and misses before interpreting the results?",
+"x": "Misclassifying medical images can affect the study's findings. The team must know how reliable the tool is.",
+"q": "Test the system with technical criteria and review possible errors with specialists.",
+"r": "Classifying medical images requires validating the tool's performance."
+},
+"CTI-025": {
+"e": "You removed the names from a database but left very specific dates and places. Could someone identify the participants by combining that data?",
+"x": "Removing names does not always prevent identifying people. Other data can reveal who they are when cross-referenced with external sources.",
+"q": "Check which combinations of data could identify people before sharing the database.",
+"r": "Dates and places can make it possible to identify participants without names."
+},
+"CTI-026": {
+"e": "The AI fills in missing parts of an experimental image and you want to present it as a real observation. Is that appropriate?",
+"x": "A part created by AI does not necessarily match what was observed during the experiment. Hiding that can alter the evidence.",
+"q": "State which parts were reconstructed and keep those images separate from the original data.",
+"r": "Modifying an experimental image requires documenting the change made."
+},
+"CTI-027": {
+"e": "A committee receives an AI report that assigns scores to research projects. Should it review the criteria and evidence before deciding?",
+"x": "The scores can contain errors. The committee must apply its assessment criteria and check the information used.",
+"q": "Compare the scores with the call's rules and review any doubtful cases.",
+"r": "The committee must check criteria and evidence before deciding on projects."
+},
+"CTI-028": {
+"e": "A lab wants to hire an AI to analyze genomic data. Is it enough to check that it performs the analysis well?",
+"x": "Besides checking performance, you must review how the genomic data are protected, who can access them and what the provider does with the information.",
+"q": "Check the security controls and the provider's terms with the competent areas.",
+"r": "Analyzing genomic information requires broader controls than an accuracy test."
+},
+"CTI-029": {
+"e": "A partner company provides confidential technical information to draw up a project. Can you upload it to a public AI to prepare the proposal?",
+"x": "A company's confidential information cannot be shared with an external tool without reviewing the agreements and authorizations.",
+"q": "Check the confidentiality terms before using that information.",
+"r": "Partners' confidential technical data cannot be exposed freely."
+},
+"CTI-030": {
+"e": "A dataset prepared with AI includes protected content from another entity. Can you deposit it in a university repository just because it is an academic product?",
+"x": "Publishing data in a repository requires respecting the rights of their owners, even when the material is part of research.",
+"q": "Check the permissions and access conditions before depositing it.",
+"r": "Depositing academic data requires respecting third-party rights."
+},
+"CTI-031": {
+"e": "The AI identifies an unexpected pattern in your research data. Should you check it before presenting it as a finding?",
+"x": "A pattern can appear because of an error in the data or the analysis. The team must check that it really exists and makes sense for the study.",
+"q": "Review the data and confirm the result with appropriate methods.",
+"r": "A pattern suggested by AI must be reviewed before it is reported as a finding."
+},
+"CTI-032": {
+"e": "The AI suggests three possible applications for a technology you are developing. Can you use them as initial options to explore?",
+"x": "Applications suggested by AI can serve as first ideas, but they still need to be reviewed technically and against real needs.",
+"q": "Check who each application would be useful for and whether similar developments exist.",
+"r": "Applications suggested by AI are options that need to be studied."
+},
+"CTI-033": {
+"e": "You publish an analysis done with AI support, but you did not keep the version or the instructions used. Can that make it hard for others to repeat the procedure?",
+"x": "Without knowing which version and instructions were used, someone else may get different results and not understand why.",
+"q": "Keep the version, the instructions and the checks that influenced the results.",
+"r": "Recording instructions and versions makes it possible to review and reproduce the analysis."
+},
+"CTI-034": {
+"e": "The AI improves an article's writing and changes some terms in ways that alter the meaning of the results. Should you review those changes before publishing?",
+"x": "Improving the writing can change the scientific meaning. The team must check that the text still represents the results.",
+"q": "Compare the edited version with the original data and conclusions.",
+"r": "Whoever publishes must check that the editing did not change the meaning of the results."
+},
+"CTI-035": {
+"e": "You are reviewing a confidential proposal and want to use an external AI to score it. Can you do so without authorization?",
+"x": "Documents received for review are confidential. Using an external tool can breach that confidentiality.",
+"q": "Check the rules of the process and request authorization before using external tools.",
+"r": "A confidential review must not be handed to an AI without authorization."
+},
+"CTI-036": {
+"e": "The AI suggests changing the criteria for including participants in a study that has already started. Should the change be reviewed before applying it?",
+"x": "Changing who can take part in a study can affect the methodology and the conditions approved by the Ethics Committee.",
+"q": "Document the proposal and check whether the protocol and consent need to be updated.",
+"r": "Changing inclusion criteria requires reviewing the protocol and the applicable consent."
+},
+"CTI-037": {
+"e": "A free AI offers to analyze files about a technology that has not yet been disclosed. Can you assume it will keep those documents private?",
+"x": "A tool being free tells you nothing about what the company will do with the files. Its storage and use terms must be reviewed.",
+"q": "Check confidentiality and authorizations before sharing unpublished documents.",
+"r": "A tool being free does not show that it protects unpublished information."
+},
+"CTI-038": {
+"e": "The AI ranks projects by their scores and a unit wants to allocate funding following that list without reviewing it. Is that appropriate?",
+"x": "Funding must be decided using the call's criteria and by the authorized people. The automatic list is only an input.",
+"q": "Review the scores, apply the funding rules and document the decision.",
+"r": "Project funding requires a human decision based on reviewing the criteria."
+},
+"CTI-039": {
+"e": "The AI suggests a new feature for a prototype. Should the team identify which people made the inventive contributions before registering the inventors?",
+"x": "Identifying inventors depends on the contributions people made, not on attributing invention to a tool.",
+"q": "Document the contributions and check the applicable intellectual property rules.",
+"r": "Determining inventors requires identifying people's inventive contributions."
+},
+"CTI-040": {
+"e": "The team uses AI-generated fictional data to simulate patients. Can it claim they represent real patients exactly without having validated them?",
+"x": "Simulated data can leave out features of real patients or reproduce errors. You need to check which analyses they are good for.",
+"q": "Validate the simulated data and explain how they differ from real data and their limits.",
+"r": "Synthetic data are not equivalent to real data without validation."
+},
+"EXT-001": {
+"e": "A team uses AI to propose activities for a diploma course. Can it use those ideas after checking that they fit the course objectives?",
+"x": "AI can help prepare activities, but the team offering the course must check that they are appropriate.",
+"q": "Review the proposals against the topics, audience and assessment of the course.",
+"r": "AI proposals for a diploma course need the team's pedagogical review."
+},
+"EXT-002": {
+"e": "The AI proposes the objectives and the assessment method for a continuing education course. Can the team accept them without reviewing them?",
+"x": "The academic team must decide what will be taught and how participants will be assessed. AI can help prepare proposals.",
+"q": "Check that the objectives, activities and assessment fit the course.",
+"r": "A course's objectives and assessment must reflect the teachers' judgment."
+},
+"EXT-003": {
+"e": "The AI summarizes interviews with a community but removes expressions that help understand their experiences. Should the summary be reviewed before sharing it?",
+"x": "A summary can keep the facts and still lose the meaning of what the interviewees said.",
+"q": "Compare the summary with the interviews and review the interpretations with the participants where appropriate.",
+"r": "A summary can lose relevant information by removing the interviewees' expressions."
+},
+"EXT-004": {
+"e": "An AI states that a community needs a certain service. The team finds that conclusion reasonable. Can it present it as final without consulting the community?",
+"x": "A community's needs must be checked with the people living that situation. AI does not replace their participation.",
+"q": "Present the proposal to the participants and review with them whether it reflects their needs.",
+"r": "An assessment of community needs must be checked with participants."
+},
+"EXT-005": {
+"e": "An AI tool helps analyze information for a consultancy. Should the expert team review the report before delivering it to the client?",
+"x": "The team must check the data and recommendations because it is responsible for the report the client receives.",
+"q": "Verify the analysis and the contract's commitments before delivering the document.",
+"r": "The expert team validates what it delivers to the client and answers for it."
+},
+"EXT-006": {
+"e": "You use AI to correct an invitation and to analyze a community's personal data. Do both tasks require the same precautions?",
+"x": "Correcting an invitation without personal data carries fewer risks than analyzing information that identifies people.",
+"q": "Check what data you will use and what consequences each task could have before choosing the tool.",
+"r": "Controls are different when a community's personal data are processed."
+},
+"EXT-007": {
+"e": "You are organizing a course and have the list of attendees with their phone numbers. Can you upload it to a public AI without checking the authorizations?",
+"x": "The list contains attendees' personal data. You must check whether you may share them and how the platform will handle them.",
+"q": "Use only the data needed and a tool authorized to process them.",
+"r": "Registration lists require checking authorizations and external processing."
+},
+"EXT-008": {
+"e": "A chatbot answers partner companies about the obligations of an agreement. Should there be human review when the answers can affect contractual commitments?",
+"x": "A wrong answer can attribute obligations to the University or the partner. The responsible area must review those cases.",
+"q": "Define which questions the chatbot can answer automatically and which an authorized person must review.",
+"r": "Automatic answers with contractual effects require the involvement of someone responsible."
+},
+"EXT-009": {
+"e": "A chatbot confirms to a company that the University will fund an activity, although nobody authorized that commitment. Can that answer be taken as institutional approval?",
+"x": "A tool cannot approve resources or commitments on behalf of the University. That decision belongs to the authorized people.",
+"q": "Refer funding requests to the area that can approve them.",
+"r": "An AI answer cannot create commitments with companies without authorization."
+},
+"EXT-010": {
+"e": "The AI suggests examples for a continuing education workshop. Is it appropriate to review and adapt them before using them with participants?",
+"x": "The examples must be correct and suitable for the people taking the workshop, not just well written.",
+"q": "Check the data, the level of difficulty and the connection with the training topic.",
+"r": "Workshop materials must be adapted and checked before using them."
+},
+"EXT-011": {
+"e": "A company provides confidential documents for an advisory project. Can you upload them to an external AI just because it would make preparing the report easier?",
+"x": "The information a company provides may be protected by confidentiality agreements. It must not be shared without authorization.",
+"q": "Review the agreement and the permissions before using an external service.",
+"r": "The advisory work must protect the confidential data a company provides."
+},
+"EXT-012": {
+"e": "The AI creates a piece to promote a University service. Should the text, images and use of the brand be reviewed before publishing it?",
+"x": "Institutional advertising must contain correct information and respect image rights and the brand's rules of use.",
+"q": "Check figures, images, messages and service conditions with the responsible area.",
+"r": "Institutional pieces require reviewing content, images and use of the brand."
+},
+"EXT-013": {
+"e": "The AI generates an image of people who supposedly took part in a project. Can you publish it as if it were a real photograph?",
+"x": "The image is an artificial creation, not proof of participation. Presenting it as a real photograph misleads those who see it.",
+"q": "Make clear that the image is illustrative and avoid attributing it to real participants.",
+"r": "A generated image must not be presented as a real record of beneficiaries."
+},
+"EXT-014": {
+"e": "An AI suggests possible applications for a patent developed at the University. Can they serve as initial input to explore opportunities?",
+"x": "AI can suggest sectors or possible uses for a technology, but the team must check that those opportunities are real.",
+"q": "Check the suggestions against technical information and with the technology transfer team.",
+"r": "Suggested applications guide the exploration of a technology."
+},
+"EXT-015": {
+"e": "The AI says a new product does not affect other companies' patents. Is that answer enough to start selling it?",
+"x": "Before commercializing, patents and other third-party rights must be reviewed. An AI answer does not replace that analysis.",
+"q": "Search patent databases and seek specialist advice on the applicable rights.",
+"r": "Commercializing requires checking patents and third-party rights."
+},
+"EXT-016": {
+"e": "The AI designs a logo for a University startup. Should you check whether it can be used commercially and whether it resembles existing brands?",
+"x": "The logo may have restrictions on use or resemble someone else's protected creation.",
+"q": "Review the tool's terms and search for similar designs before using it commercially.",
+"r": "A generated logo requires checking rights before commercializing it."
+},
+"EXT-017": {
+"e": "The AI calculates the impact of a community project using data from a small survey. Can you publicize the figure without checking whether the survey represents the population?",
+"x": "A small survey may not represent the whole community. The result must be interpreted taking into account who was asked and how.",
+"q": "Review the size and characteristics of the sample before reporting the results.",
+"r": "Measuring impact depends on the quality and context of the survey."
+},
+"EXT-018": {
+"e": "The AI concludes that a project improved a community's conditions. Should that conclusion be checked with participants and other evidence?",
+"x": "A conclusion based only on data can leave out experiences or changes the participants know about.",
+"q": "Consult the community and compare the conclusion with the project's records.",
+"r": "A program's evaluation must be checked with its participants."
+},
+"EXT-019": {
+"e": "You used AI to prepare a large part of a training course's material. Should you report that use and who reviewed the content?",
+"x": "When AI plays an important role in material given to other people, it is advisable to explain what it did and who checked it.",
+"q": "Include a short statement with the purpose of the use and the review carried out.",
+"r": "Training materials can state what support AI provided."
+},
+"EXT-020": {
+"e": "In a consultancy, AI is used to analyze data that support the recommendations. Is it enough to record the tool's name?",
+"x": "It must also be clear what data were analyzed, what the AI was used for and who checked the results.",
+"q": "Keep that information and the checks needed to explain the report to the client.",
+"r": "Consultancy recommendations require documenting the scope of the analysis."
+},
+"EXT-021": {
+"e": "The AI summarizes a contract and suggests changing several clauses. Can you approve those changes without review by the relevant legal area?",
+"x": "Changing a contract can create obligations for the University. Amendments must be reviewed and approved by the authorized people.",
+"q": "Send the proposals to the competent area before telling the partner they are approved.",
+"r": "Contract changes require legal review by the competent area."
+},
+"EXT-022": {
+"e": "An agreement prohibits sharing certain data with external companies. Must you comply with that restriction even if an AI promises to keep the data private?",
+"x": "The agreement's confidentiality terms remain in force, whatever a tool offers.",
+"q": "Check the agreement's restrictions before sending information to a platform.",
+"r": "The agreement sets restrictions on how the partner's data may circulate."
+},
+"EXT-023": {
+"e": "The course platform the University already uses adds a new AI feature. Should that feature be reviewed before using participants' data?",
+"x": "Even if the platform is already contracted, a new feature can change what data it receives and how it uses them.",
+"q": "Check what information the new feature accesses, stores or shares.",
+"r": "A new AI feature must be assessed even if the platform is already contracted."
+},
+"EXT-024": {
+"e": "The AI proposes priorities for a neighborhood based on earlier reports. Can the team stop meeting with the community and adopt those priorities directly?",
+"x": "The reports can help prepare the discussion, but the community must take part in decisions about its needs.",
+"q": "Present the proposal to the community and review the priorities with its members.",
+"r": "The team must keep the dialogue with the community when setting priorities."
+},
+"EXT-025": {
+"e": "An AI adapts materials for a community and changes expressions specific to its area. Should the text be reviewed before sharing it?",
+"x": "By changing the expressions, the tool can alter the meaning of the message or make it unsuitable for the community.",
+"q": "Ask people who know the area and how it communicates to review it.",
+"r": "Adapting the language must preserve the cultural meaning of the materials."
+},
+"EXT-026": {
+"e": "A team uses AI to organize the initial structure of an advisory proposal. Is that a possible use if it then reviews the content?",
+"x": "AI can help organize a draft, but the team must check that the document correctly describes what it will offer the organization.",
+"q": "Review the activities, deadlines and commitments before sending the proposal.",
+"r": "An advisory proposal prepared with AI support requires the team's review."
+},
+"EXT-027": {
+"e": "The AI recommends safety measures for a company without knowing its facilities. Can you present them as a consultancy's final conclusions?",
+"x": "A technical recommendation needs real information about the place or process it applies to. AI cannot confirm conditions that were not assessed.",
+"q": "Check the company's conditions before drawing up the final recommendations.",
+"r": "Technical recommendations must be based on an assessment that can be checked."
+},
+"EXT-028": {
+"e": "A community project collects answers that make it possible to identify minors. Can you send them to an external AI without checking the authorizations?",
+"x": "Minors' data require special protection. Permissions and the service's terms must be reviewed before using them.",
+"q": "Check the authorizations, share only the data needed and use permitted tools.",
+"r": "Minors' data require authorizations and reinforced protection."
+},
+"EXT-029": {
+"e": "The AI drafts a post that attributes to a community a problem the project did not confirm. Should you correct it before publishing?",
+"x": "The University must not attribute situations to a community without information to support them.",
+"q": "Check the claim against the findings and correct it with the responsible team.",
+"r": "An institutional publication must correct unsupported claims about a community."
+},
+"EXT-030": {
+"e": "The AI proposes adding features to a prototype that could be transferred to a company. Should the team review who made the inventive contributions and what rights exist?",
+"x": "Before transferring the technology, it must be clear which people took part in developing it and who owns the rights.",
+"q": "Document the contributions and consult the intellectual property area.",
+"r": "A transferable development requires distinguishing human inventive contributions."
+},
+"EXT-031": {
+"e": "An AI automatically grades the activities of a diploma course. Can the team announce the grades without reviewing the criteria and results?",
+"x": "The teaching team must check that the grades match what participants did and the course rules.",
+"q": "Review the results with the rubric and correct any wrong grades.",
+"r": "Grading a diploma course requires checking criteria and results."
+},
+"EXT-032": {
+"e": "A report for a partner organization includes AI-generated summaries that influenced its recommendations. Should that use be recorded?",
+"x": "When an AI summary influences what is recommended to an organization, it must be possible to explain how it was made and how it was checked.",
+"q": "Keep the original sources and record the team's checks.",
+"r": "The partner must be able to know what AI support influenced the report."
+},
+"EXT-033": {
+"e": "A provider offers to analyze a community's information in exchange for using that data to improve its AI. Should you review the terms before accepting?",
+"x": "Participants' data cannot be handed to the provider without checking whether there is authorization and what it will do with them.",
+"q": "Check the authorizations, the project agreements and the provider's terms.",
+"r": "Handing data over to the provider requires reviewing the terms before accepting."
+},
+"EXT-034": {
+"e": "The AI calculates that a project benefited more people than appear in the records. Can you publish that figure without checking it?",
+"x": "An AI estimate does not replace the actual record of people served. You need to know how the figure was calculated.",
+"q": "Compare the result with the records and state whether it is an estimate and how it was obtained.",
+"r": "Beneficiary figures must be checked against the official records."
+},
+"EXT-035": {
+"e": "The AI prepares a consultancy report with correct figures, but addresses a recommendation to the wrong company. Should you review more than the numbers?",
+"x": "A report must also correctly identify the client, the recommendations that apply to it and the commitments agreed.",
+"q": "Check the recipients, recommendations and contract terms before delivering the report.",
+"r": "Expert review covers recipients and recommendations, not just the data."
+},
+"EXT-036": {
+"e": "A chatbot proposes sending a whole community recommendations based on individual interviews. Can it do so without reviewing what will be revealed about the participants?",
+"x": "Answers from individual interviews can contain private information or be taken out of context when shared with other people.",
+"q": "Review the content and permissions before sending mass messages.",
+"r": "Mass recommendations can reveal information obtained individually."
+},
+"EXT-037": {
+"e": "The AI suggests companies that might be interested in using a technology developed by the University. Can you treat them as potential partners after checking the information?",
+"x": "AI can help find initial contacts, but you must check that the companies exist and are related to the technology.",
+"q": "Look into what they do and confirm the details before making contact.",
+"r": "Suggested potential licensees must be confirmed before contacting them."
+},
+"EXT-038": {
+"e": "An AI summarizes a clause in an agreement and leaves out a payment condition. Should the summary be checked against the original document before informing the partner?",
+"x": "Leaving out a condition can change what the parties must pay or do. The original contract is the reference to consult.",
+"q": "Read the signed clause and ask for legal review if there are doubts about its scope.",
+"r": "An agreement's obligations must be checked in the original contract."
+},
+"EXT-039": {
+"e": "You use AI to correct a public invitation with no personal data. Does that use usually need less care than analyzing a community's private information?",
+"x": "Correcting a public text carries fewer risks than handling personal information and drawing conclusions about a community.",
+"q": "Identify the type of data and the possible consequences before deciding on review measures.",
+"r": "Editing a public invitation needs fewer controls than a community assessment."
+},
+"EXT-040": {
+"e": "A unit wants to switch on a chatbot to answer clients automatically. Should it define who will review its answers and correct possible errors?",
+"x": "The chatbot can give wrong information or answer about commitments that need authorization. The unit must set up the controls before switching it on.",
+"q": "Define who is responsible, which topics it can answer and which cases it must pass to a person.",
+"r": "The unit must define review and correction before answering automatically."
+},
+"GES-001": {
+"e": "The AI prepares a draft reply to a frequently asked question. Can you use it after checking the procedure and the information?",
+"x": "AI can help draft replies, but the responsible area must check that the information is correct before sending it.",
+"q": "Check requirements, dates, links and service channels before replying.",
+"r": "Draft replies can be automated if the person responsible checks their content."
+},
+"GES-002": {
+"e": "An AI summarizes résumés and recommends hiring someone. Can it make the hiring decision on behalf of the University?",
+"x": "Hiring must be decided by the authorized people, using the criteria set for the process.",
+"q": "Use the summaries as support and review the résumés before deciding.",
+"r": "Hiring depends on the team's judgment, not on the automatic recommendation."
+},
+"GES-003": {
+"e": "An AI ranks résumés and the team interviews only the top ten, without reviewing how the ranking was done. Is that review enough?",
+"x": "Automatic ranking can leave candidates out because of errors or criteria that produce discrimination.",
+"q": "Check how the résumés were ranked and, where appropriate, also review the excluded applications.",
+"r": "Automated filtering can exclude applicants without enough review."
+},
+"GES-004": {
+"e": "The AI builds a results dashboard using outdated institutional data. Should you check the data before sharing it?",
+"x": "A tool can calculate correctly and still show wrong results if the information it uses is out of date.",
+"q": "Check the figures and the data period in the official systems.",
+"r": "A dashboard built with outdated data needs checking before it is shared."
+},
+"GES-005": {
+"e": "The University pays for an AI subscription. Does that mean any institutional information may be uploaded?",
+"x": "Having a subscription does not authorize sharing all information. First check what data the tool may receive and what the provider does with them.",
+"q": "Check permissions, privacy, storage and terms of use before uploading files.",
+"r": "A subscription does not authorize using any data on the platform."
+},
+"GES-006": {
+"e": "An institutional platform already under contract adds an AI that can read internal documents. Should the feature be reviewed before switching it on?",
+"x": "The new feature may access information that was not shared before. Its permissions and terms must be known.",
+"q": "Check which documents it can read, where it stores the information and who can access it.",
+"r": "A new feature can change access to and use of internal documents."
+},
+"GES-007": {
+"e": "An AI routes student requests to the right offices, following defined rules and with error review. Can it be used as administrative support?",
+"x": "AI can help distribute requests. A unit must check that they reach the right place and correct wrong assignments.",
+"q": "Define the categories, owners and the procedure for correcting errors.",
+"r": "Routing can be automated with rules and error tracking."
+},
+"GES-008": {
+"e": "An AI drafts and sends, without review, the final reply to a formal petition. Is that appropriate?",
+"x": "A formal petition requires an official reply reviewed by the competent area. AI can help prepare a draft.",
+"q": "Check the information and request the appropriate review before sending the reply.",
+"r": "The final reply to a legal request requires institutional review."
+},
+"GES-009": {
+"e": "An AI flags some students as possible dropout cases, but nobody knows what information it used. Can the area take action without reviewing how the alert was generated?",
+"x": "An alert can be wrong or affect how a student is supported. The data and criteria used need to be known.",
+"q": "Review the information in each case and allow wrong alerts to be corrected.",
+"r": "Alerts about students must have criteria that can be explained and reviewed."
+},
+"GES-010": {
+"e": "The purchasing area receives confidential offers from suppliers. Can you paste them into a public AI to compare prices?",
+"x": "The offers may contain prices, commercial terms or information that suppliers provided in confidence.",
+"q": "Check what information can be shared and use authorized tools.",
+"r": "Comparing offers does not justify exposing confidential quotes."
+},
+"GES-011": {
+"e": "An AI prepares a circular with a wrong date. Should the unit correct it before sending it?",
+"x": "The circular can cause errors in procedures if it contains wrong dates or instructions.",
+"q": "Check the dates, requirements and instructions against the approved information.",
+"r": "The unit must check dates and data before issuing a circular."
+},
+"GES-012": {
+"e": "A specialized AI proposes an interpretation of a regulation. Can it replace the opinion of the responsible legal professional?",
+"x": "The tool can suggest an interpretation, but the professional must check that the regulation is in force and applies to the case.",
+"q": "Check the official source and request the appropriate legal review.",
+"r": "A legal opinion requires checking the interpretation against the applicable rules."
+},
+"GES-013": {
+"e": "AI helped prepare a report that a committee will use to allocate resources. Should what the tool did and who reviewed the results be recorded?",
+"x": "That record shows what information the committee used and how it was checked before making a decision.",
+"q": "Keep the data source, the use of AI and the responsible area's validation.",
+"r": "A report used for decisions must keep a record of what the AI did and who validated it."
+},
+"GES-014": {
+"e": "The AI corrects the spelling of an email with no personal data. Does that use need less documentation than a payroll analysis?",
+"x": "Correcting a simple email has fewer consequences than analyzing staff payments and salary data.",
+"q": "Record in more detail the uses that involve personal information or affect payments and decisions.",
+"r": "A simple correction needs less record-keeping than a payroll analysis."
+},
+"GES-015": {
+"e": "The AI compares budget options and recommends funding a project. Can it approve on its own the money that will be allocated?",
+"x": "The tool can help compare options, but approving resources is the responsibility of the authorized people and bodies.",
+"q": "Review the figures and follow the institutional approval procedure.",
+"r": "Budget authorization belongs to the person responsible in the institution."
+},
+"GES-016": {
+"e": "An employee wants to ask how to draft a general reply and pastes into the AI the names and ID numbers of several students. Do they need to share that data?",
+"x": "To prepare a general reply you usually do not need to reveal students' identities.",
+"q": "Describe the procedure without including names, ID numbers or contact details.",
+"r": "A general reply can be prepared without revealing students' identifiers."
+},
+"GES-017": {
+"e": "An external AI stores the student requests it analyzes. Should you know how long it keeps the data and how it deletes them?",
+"x": "The University must know where that information is stored, who can see it and whether the provider can keep it after the service ends.",
+"q": "Review the provider's retention periods, deletion, access and terms of use.",
+"r": "Using external services for data requires knowing how they are stored and deleted."
+},
+"GES-018": {
+"e": "The AI shows an indicator that differs from the one in the University's official system. Can you publish the figure without explaining the difference?",
+"x": "Before publishing a figure you need to check which source is correct and whether both use the same period and definition.",
+"q": "Review the sources, the cut-off dates and the calculation procedure.",
+"r": "Conflicting indicators must be reconciled with the official sources."
+},
+"GES-019": {
+"e": "An AI recommends interviewing fewer people from a certain group to fill vacancies. Should you check whether that ranking could be discriminatory?",
+"x": "Staff selection must be based on criteria related to the position and avoid unjustified exclusion of people.",
+"q": "Review the results by group and correct criteria that produce discrimination.",
+"r": "Staff selection must examine possible discriminatory exclusions."
+},
+"GES-020": {
+"e": "An AI compares three quotes and recommends the cheapest. Is that enough to choose the supplier?",
+"x": "Price is one of the purchasing criteria. Technical requirements, contract terms and institutional rules must also be reviewed.",
+"q": "Compare the offers against all the criteria approved for that procurement.",
+"r": "The price suggested by AI does not replace the procurement criteria."
+},
+"GES-021": {
+"e": "The AI prepares a draft of a meeting's minutes. Should someone who attended review them before they are filed as an official document?",
+"x": "The tool can leave out agreements or attribute decisions to the wrong people. The minutes must reflect what was actually discussed.",
+"q": "Check attendees, agreements, owners and dates before approving the minutes.",
+"r": "The minutes must faithfully reflect the meeting before they are filed."
+},
+"GES-022": {
+"e": "A chatbot prepares a reply about a procedure whose requirements changed last week. Is it enough for the reply to be clear to send it?",
+"x": "Before sending the reply, you must check that it includes the current requirements, deadlines and channels, confirmed by the responsible area.",
+"q": "Check the updated information on the procedure and correct the reply before sending it.",
+"r": "Automatic replies must be updated when a procedure changes."
+},
+"GES-023": {
+"e": "An AI recommends sanctioning a student and the area wants to apply the sanction without reviewing the case. Is that appropriate?",
+"x": "A sanction can affect the student's rights and academic path. The decision belongs to the competent area, following the institutional procedure.",
+"q": "Review the facts and the evidence, and follow the procedure before deciding on the sanction.",
+"r": "Applying automatic sanctions can affect rights and requires a human decision."
+},
+"GES-024": {
+"e": "A unit finds a free AI to work with institutional information. Should it review its security and terms of use before adopting it?",
+"x": "A tool being free does not tell you whether it protects the data or whether the provider can store or reuse them.",
+"q": "Consult the competent areas and check how the information will be stored and used.",
+"r": "A free tool requires a security assessment before it is adopted."
+},
+"GES-025": {
+"e": "The AI proposes changing the duties of several employees. Can a unit apply those changes without institutional approvals?",
+"x": "Changing staff duties is an administrative decision that must follow the University's procedures.",
+"q": "Present the proposal to the areas in charge of reviewing and authorizing the changes.",
+"r": "Changes to duties must go through the bodies that approve them."
+},
+"GES-026": {
+"e": "An AI asks for permission to read all of a unit's documents, although you only need to summarize one. Should you limit its access?",
+"x": "Giving access to all the files can expose information unrelated to the task requested.",
+"q": "Allow access only to the documents needed and review the permissions granted.",
+"r": "Access to files must be limited to what is strictly necessary."
+},
+"GES-027": {
+"e": "The AI drafts a reply and attributes a decision to the wrong manager. Can you send it because the rest of the details are correct?",
+"x": "An official communication must state correctly who made the decision. A wrong position or person can cause confusion.",
+"q": "Check names, positions and decisions before sending the document.",
+"r": "The unit must correct wrong institutional attributions before communicating them."
+},
+"GES-028": {
+"e": "Human Resources wants to use AI to analyze medical certificates that identify employees. Should it pay special attention to protecting that data?",
+"x": "Medical certificates contain workers' health information, which requires greater privacy care.",
+"q": "Check the authorizations and institutional conditions before processing the certificates.",
+"r": "Occupational health information requires reinforced protection."
+},
+"GES-029": {
+"e": "An AI identifies maintenance requests that come up often. Can that analysis be used to plan actions?",
+"x": "The analysis can help identify recurring problems, but priorities must be confirmed with the records and the people in charge of the process.",
+"q": "Check the original requests and review which ones need attention first.",
+"r": "Automatic trends are preliminary inputs for planning."
+},
+"GES-030": {
+"e": "An AI assigns scores to students to decide who receives a service first. Should the unit be able to explain how they were calculated?",
+"x": "The order of service can affect students. The criteria used must be known and someone must review possible errors.",
+"q": "Document the criteria and set out how requests for review will be handled.",
+"r": "Prioritization scores must be based on criteria that can be explained."
+},
+"GES-031": {
+"e": "The AI summarizes an institutional policy but leaves out an important exception. Can you decide a case using only that summary?",
+"x": "The summary can leave out conditions that change the decision. The official document must be consulted.",
+"q": "Read the current policy and review its exceptions before resolving the case.",
+"r": "A summary of rules does not replace consulting the original policy."
+},
+"GES-032": {
+"e": "AI was involved in preparing a report a committee will receive. Should you record which part the tool did and how it was reviewed?",
+"x": "That information lets the committee understand where the report came from and what checks the responsible area made.",
+"q": "State the purpose of the use, the review carried out and who approved the content.",
+"r": "A document for a committee must record the scope and review of AI support."
+},
+"GES-033": {
+"e": "An AI provider stores institutional information on external servers. Should that condition be reviewed before hiring it?",
+"x": "The University needs to know where its information is stored and what security measures the provider applies.",
+"q": "Review the storage, access and protection terms with the competent areas.",
+"r": "Where servers are located affects the controls on institutional data handling."
+},
+"GES-034": {
+"e": "The AI builds indicators from a spreadsheet whose last update date is unknown. Can you claim they represent the current period?",
+"x": "If you don't know when the data were updated, you cannot be sure which period the indicators correspond to.",
+"q": "Check the cut-off date and the definitions before presenting the figures.",
+"r": "The date and origin of the data must be known to interpret indicators."
+},
+"GES-035": {
+"e": "The AI prepares a template to confirm receipt of a request. Can you use it after checking the text and the procedure?",
+"x": "Acknowledgment replies can be prepared with AI, as long as the unit reviews the information they convey.",
+"q": "Check the channels, deadlines and contact details before using the template.",
+"r": "Automatic templates must be reviewed before replying to requests."
+},
+"GES-036": {
+"e": "A unit is going to bring AI into an administrative procedure. Should it teach the team how to use it and what errors to check for before starting?",
+"x": "Staff need to know the tool's limits and how to detect and correct wrong answers.",
+"q": "Explain the conditions of use, who answers for the results and how to report errors.",
+"r": "The team must know the limits and controls before rolling out the tool."
+},
+"GES-037": {
+"e": "An AI recommends denying a request, but the person in charge does not know what information it used. Can they reject it based on that recommendation alone?",
+"x": "To deny a request, the facts and criteria behind the decision must be known. The automatic recommendation is not enough.",
+"q": "Review the original information and the procedure's criteria before deciding.",
+"r": "Denying requests requires knowing the data used in the recommendation."
+},
+"GES-038": {
+"e": "The AI detects a difference between the approved budget and the recorded expenses. Can it serve as an alert to review the transactions?",
+"x": "The difference may point to an error or a real variation. The official figures must be reviewed before drawing conclusions.",
+"q": "Compare the data with the budget and accounting records.",
+"r": "A difference detected by AI must be checked in the financial records."
+},
+"GES-039": {
+"e": "A unit needs a specialized AI for its work. Can it adopt it without reviewing how it will handle institutional information?",
+"x": "Needing a specialized tool does not remove data protection and security controls.",
+"q": "Review the proposed use with the competent areas according to the type of information and the risks.",
+"r": "Choosing a specialized tool requires assessing how it handles institutional information."
+},
+"GES-040": {
+"e": "The AI finds a regulation that seems useful to answer a complaint, but that regulation is no longer in force. Should its validity be checked before sending the reply?",
+"x": "An official reply must use regulations in force. The tool may find old texts or interpret them incorrectly.",
+"q": "Check the official legal sources and request review by the competent area.",
+"r": "Whether a regulation is in force must be checked before issuing legal replies."
+},
+"ref-001": {
+"e": "You are a teacher with 120 essays to grade. The AI proposes a grade for each; you take a quick look and sign off. The final decision is yours. Is that review enough?",
+"x": "No. Signing is not the same as overseeing. The guidelines ask for real oversight, with the possibility of correcting, not a sign-off at the end. If you almost never change the grade the AI proposes, the AI is the one grading. Think about it: In how many cases would you have dared to contradict it?",
+"v": "not as a superficial review at the end of the process"
+},
+"ref-002": {
+"e": "You use AI for almost everything and you are doing very well: you submit on time and with good quality. The catch is that you would no longer know how to do those tasks without it. If the results are good, is there still a problem?",
+"x": "Yes. The guidelines accept AI when it strengthens your judgment, not when it replaces it. A good result can hide that you stopped developing the ability the task was meant to build. Think about it: If you didn't have the tool tomorrow, which part of what you do would still be yours?",
+"v": "does not create cognitive dependence or uncritical delegation of decisions"
+},
+"ref-003": {
+"e": "Summarizing a published article with AI is fine. So summarizing a disciplinary committee's minutes with the same tool should be fine too: it is exactly the same task. Is that reasoning correct?",
+"x": "No. The task is the same, but the risk is not. What changes the risk is what it is used for, what data go in, how much is automated and which provider ends up holding the information. The minutes contain data about people and have effects on them. Think about it: Before using AI, do you ask yourself what you are doing, or what you are doing it with?",
+"v": "changes according to the purpose of use, the type of data involved, the degree of automation"
+},
+"ref-004": {
+"e": "You want to be completely transparent about AI. Should you document every use in the same detail, even when you only correct the spelling of an email?",
+"x": "No. Transparency is proportional: when AI only supports minor tasks, basic clarity is enough, and the detail grows when it influences decisions, products or deliverables to third parties. Documenting everything the same way also buries what matters among the trivial. Think about it: Which of your AI uses would someone need to be able to reconstruct later?",
+"v": "This requirement does not imply the same level of detail in every case"
+},
+"ref-005": {
+"e": "You asked the AI a question with a wrong premise and it gave you a biased answer that you used. The tool was the one that got it wrong. Is part of the responsibility yours?",
+"x": "Yes. The guidelines say that the way you ask AI for things influences what it answers, and that this is the responsibility of whoever uses it. AI tends to follow the frame you give it. Think about it: Do you review your own questions as carefully as you review the answers?",
+"v": "recognizing their impact on the results and the responsibility of those who use them"
+},
+"ref-006": {
+"e": "You used AI only to understand a difficult topic. Then you wrote the essay yourself, without copying anything from the chat. The teacher did not ask you to declare anything. Do you have to declare it?",
+"x": "No, as a general rule. What makes a declaration necessary is not having used AI, but what the AI gave you having carried over into the work you submit. The teacher can still ask for it. Think about it: If the structure of your argument came out of that conversation, did that use really stay out of the essay?",
+"v": "It is not always necessary to declare personal study uses that do not carry over into the final product"
+},
+"ref-007": {
+"e": "With AI you finish all your assignments faster and your grades went up. But in exams without AI you do worse than before. Is that a sign that something in how you use AI isn't working?",
+"x": "Yes. The guidelines propose a simple question: is AI helping you learn, or is it replacing a task you were supposed to do? Higher grades with less learning are the second. Think about it: Which part of the work do you hand to the AI just when the task starts to get hard?",
+"v": "is the tool helping people learn, teach or decide better, or is it replacing a task a person was supposed to do?"
+},
+"ref-008": {
+"e": "The assignment guide says nothing about AI. A classmate reasons: “if they didn't forbid it, it's allowed.” Is it up to you to ask before submitting?",
+"x": "Yes. The guidelines ask for each activity to have a clear rule, but when it doesn't, the doubt is resolved before submitting, not after. Silence is not permission. Think about it: What do you gain and what do you risk by reading the silence in your favor?",
+"v": "When it is not clear whether the use is allowed, the doubt must be resolved before submitting the activity"
+},
+"ref-009": {
+"e": "The AI gives you a perfect quotation for your argument, but you can't find it in any database. You decide to delete the citation and keep only the idea, which sounds very reasonable. Can you leave that idea in the work as established knowledge?",
+"x": "No. Removing the citation does not make the idea verifiable: if you can't check it, it is still the AI's hypothesis. The guidelines ask you to treat it as a preliminary idea and look for your own support. Think about it: Are you convinced by the idea because it is true, or because it sounds good and suits you?",
+"v": "If the answer seems coherent but cannot be verified, it must be treated as a preliminary idea"
+},
+"ref-010": {
+"e": "You asked the AI only to polish the style of your text. It changed so many sentences that it now sounds better than you would write, although the ideas are yours. Should you declare that use?",
+"x": "Yes. Polishing style is minor support, but rewriting sections is a use that must be declared. The line is set not by what you asked the AI for, but by what it did with your text. Think about it: If your teacher asked you to rewrite a paragraph out loud, would it sound like what you submitted?",
+"v": "when it is used to write or rewrite sections"
+},
+"ref-011": {
+"e": "You are asked to review a colleague's manuscript. You don't want the AI to judge it for you, only to help you write your report, and for that you paste the manuscript into it. Is that okay?",
+"x": "No. The problem is not what you use AI for, but what you hand over: an unpublished manuscript is confidential and uploading it to an external tool breaks confidentiality. You could use it to organize your own notes if they contain no protected information. Think about it: Whose information are you pasting?",
+"v": "unpublished documents and manuscripts must not be uploaded to open or unauthorized tools"
+},
+"ref-012": {
+"e": "The AI contributed so much to the analysis in your article that it seems dishonest not to give it credit. Is the honest thing to declare its use rather than list it as a co-author?",
+"x": "Yes. Honesty about AI is practiced by declaring its use, not by giving it authorship. Being an author means approving the final version and answering for errors, something a tool cannot do. Think about it: If someone finds an error in that analysis, who will they ask for an explanation?",
+"v": "AI cannot be listed as an author or co-author"
+},
+"ref-013": {
+"e": "Your database is missing values. The AI can fill them in in a statistically plausible way. If you justify it in the methodology and keep a record of how you did it, can it be acceptable?",
+"x": "Yes, it can. The guidelines do not forbid filling in data in every case: what must be avoided is doing it without methodological justification and without traceability. The question is not whether it can be done, but whether you can defend the method. Think about it: Could someone reproduce your result knowing exactly what the AI did?",
+"v": "without methodological justification and without traceability"
+},
+"ref-014": {
+"e": "The AI wrote the conclusions of your research. You know the topic, you read them carefully and you agree with all of them. Is agreeing enough for them to be your conclusions?",
+"x": "No. Drawing conclusions is a task the guidelines consider non-delegable. Agreeing with a text is not the same as having arrived at it: the reasoning that leads from the data to the conclusion is exactly what you are supposed to do. Think about it: Would you have reached the same conclusions without having read them first?",
+"v": "Delegating to AI the final interpretation of results or the drawing of conclusions"
+},
+"ref-015": {
+"e": "You used AI to summarize 40 interviews with a community. The summary is clear and accurate with the data, but people's own expressions disappeared. Was something important lost?",
+"x": "Yes. In work with communities, how something is said is also information. The guidelines ask for summaries to be reviewed so that the meaning of the voices collected is not lost. Think about it: Would the people interviewed recognize themselves in that summary?",
+"v": "prevent the meaning of the voices collected from being lost"
+},
+"ref-016": {
+"e": "The AI produced an assessment of a community's needs from surveys. Your team reviewed it carefully and found it coherent. Is your team's review enough to present it as an assessment?",
+"x": "No. The guidelines ask that a reading of a community not be presented as final if the participants themselves have not validated it. Your team agreeing does not replace that dialogue. Think about it: Who has the last word on what a community needs?",
+"v": "not validated by the participants"
+},
+"ref-017": {
+"e": "A chatbot automatically answers partner companies' questions about an agreement. It is almost always right. Does it need human review even though it is almost always right?",
+"x": "Yes. When there is a contractual impact, a single wrong answer can commit the university, and “almost always” does not protect against that error. The guidelines ask for human review in those cases. Think about it: Which mistake by that chatbot would be hardest to undo?",
+"v": "Automating replies to partners, communities or external users without human review when there is a contractual impact"
+},
+"ref-018": {
+"e": "The AI ranks 300 résumés and you interview only the top 20. You make the final hiring decision. Is there enough human oversight?",
+"x": "No. The 280 people you never saw were discarded by the AI, not by you. The guidelines ask for defined criteria, bias review and human validation when AI supports selection. Think about it: Do you know why the person in 21st place ended up in 21st place?",
+"v": "there must be defined criteria, bias review and human validation"
+},
+"ref-019": {
+"e": "A system flags some students as “at risk of dropping out” to offer them support. Nobody really knows why it flags some and not others, but the results are good. Is that acceptable as long as it works?",
+"x": "No. Even if the intention is to help, the university must be able to explain how that alert was produced and what data it used. If nobody knows why it flags someone, nobody can know whom it leaves out either. Think about it: What would you tell a student who asks why they were flagged, or why they weren't?",
+"v": "AI must not become a black box"
+},
+"ref-020": {
+"e": "Your unit found a free AI tool that saves a lot of work. You will only use it with information that is “not that sensitive.” Should you review it with the competent areas before using it?",
+"x": "Yes. Deciding what is “not that sensitive” is precisely part of the review, and free tools often have terms about what they do with the data. The guidelines ask for security, the provider and the scope to be reviewed before using it in institutional processes. Think about it: If the tool is free, what are you paying with?",
+"v": "The case must be reviewed with the competent areas before using it in institutional processes"
+}
+}
+}

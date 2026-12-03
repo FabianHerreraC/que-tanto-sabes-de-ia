@@ -4,11 +4,11 @@
 
   const $ = (s) => document.querySelector(s);
   const DOCS = {
-    GEN: { nombre: "Generales", color: "#2a4f3c" },
-    ENS: { nombre: "Enseñanza-Aprendizaje", color: "#f74a2d" },
-    CIE: { nombre: "Ciencia, Tecnología e Innovación", color: "#234c92" },
-    EXT: { nombre: "Extensión y Educación Continuada", color: "#f7c733" },
-    GES: { nombre: "Gestión Institucional", color: "#1d1d11" },
+    GEN: { nombre: "Generales", en: "General", color: "#2a4f3c" },
+    ENS: { nombre: "Enseñanza-Aprendizaje", en: "Teaching and Learning", color: "#f74a2d" },
+    CIE: { nombre: "Ciencia, Tecnología e Innovación", en: "Science, Technology and Innovation", color: "#234c92" },
+    EXT: { nombre: "Extensión y Educación Continuada", en: "Outreach and Continuing Education", color: "#f7c733" },
+    GES: { nombre: "Gestión Institucional", en: "Institutional Management", color: "#1d1d11" },
   };
   const PREFIJO = Object.fromEntries(Object.entries(DOCS).map(([k, d]) => [d.nombre, k]));
   const DOC_DEL_ROL = { estudiante: "ENS", profesor: "ENS", investigador: "CIE", administrativo: "GES" };
@@ -18,17 +18,25 @@
   // cuatro rangos de resultado: cada ciclo de 10 preguntas da uno, según los aciertos (de mayor a menor exigencia)
   // (los ids se conservan para no perder lo que cada navegador ya guardó)
   const INSIGNIAS = [
-    { id: "i10", nombre: "Dominio del tema", min: 10, marca: "10", requisito: "10 de 10" },
-    { id: "i8", nombre: "Muy buen manejo", min: 8, marca: "8", requisito: "8 o 9" },
-    { id: "i6", nombre: "Buen avance", min: 6, marca: "6", requisito: "6 o 7" },
-    { id: "i0", nombre: "En proceso", min: 0, marca: "5", requisito: "5 o menos" },
+    { id: "i10", nombre: "Dominio del tema", en: "Full command", min: 10, marca: "10", requisito: "10 de 10", reqEn: "10 of 10" },
+    { id: "i8", nombre: "Muy buen manejo", en: "Very good grasp", min: 8, marca: "8", requisito: "8 o 9", reqEn: "8 or 9" },
+    { id: "i6", nombre: "Buen avance", en: "Good progress", min: 6, marca: "6", requisito: "6 o 7", reqEn: "6 or 7" },
+    { id: "i0", nombre: "En proceso", en: "Getting there", min: 0, marca: "5", requisito: "5 o menos", reqEn: "5 or fewer" },
   ];
 
+  const DATOS_V = "20261203b";   // súbelo cuando cambien los JSON de data/, para que nadie vea una copia vieja
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   let pausado = quieto.matches;
 
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } };
   const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+  // idioma de todo el sitio: español (original) o inglés (data/*-en.json y TXT.en, traducción hecha a mano)
+  let idioma = leer("tita.idioma") === "en" ? "en" : "es";
+  const L = (es, en) => (idioma === "en" ? en : es);
+  const docNombre = (k) => (idioma === "en" ? DOCS[k].en : DOCS[k].nombre);
+  const docDeNombre = (nombre) => (PREFIJO[nombre] ? docNombre(PREFIJO[nombre]) : nombre);
+  const apartado = (a) => (idioma === "en" ? a.replace(/^Apartado/, "Section") : a);
 
   /* ================= Nube de conceptos ================= */
   const Nube = (() => {
@@ -219,7 +227,7 @@
       const docs = Object.entries(d.documentos).map(([k, n]) => `${k} ${n}`).join(" · ");
       // la primera frase de la descripción del concepto
       const frase = (d.descripcion || "").split(/(?<=\.)\s/)[0];
-      burbujaEl.innerHTML = `<b>${d.label}</b>${frase ? `<span>${frase}</span>` : ""}<small>${d.peso} fragmentos · ${docs}</small>`;
+      burbujaEl.innerHTML = `<b>${d.label}</b>${frase ? `<span>${frase}</span>` : ""}<small>${d.peso} ${L("fragmentos", "passages")} · ${docs}</small>`;
       // cerca del borde derecho, la burbuja se abre hacia la izquierda del puntero
       const izq = x + 300 > innerWidth;
       burbujaEl.style.left = (izq ? x - 24 : x) + "px"; burbujaEl.style.top = y + "px";
@@ -296,18 +304,20 @@
 
   async function cargarDatos() {
     const [g, q, h] = await Promise.all([
-      fetch("data/graph.json").then((r) => r.json()),
-      fetch("data/questions.json").then((r) => r.json()),
-      fetch("data/historias.json").then((r) => r.json()),
+      fetch(`data/graph.json?v=${DATOS_V}`).then((r) => r.json()),
+      fetch(`data/questions.json?v=${DATOS_V}`).then((r) => r.json()),
+      fetch(`data/historias.json?v=${DATOS_V}`).then((r) => r.json()),
     ]);
     pintarVitrina(h);
     GRAFO = g;
     PREGUNTAS = q.filter((p) => ESTADOS_JUGABLES.includes(p.estado));
     Nube.cargar(g);
     Rueda.iniciar();
-    $("#leyenda").innerHTML = Object.values(DOCS)
-      .map((d) => `<li><i style="background:${d.color}"></i>${d.nombre}</li>`).join("");
+    pintarLeyenda();
+    if (idioma === "en") await ponerIdioma("en");   // quien eligió inglés antes, lo vuelve a ver en inglés
   }
+  const pintarLeyenda = () => { $("#leyenda").innerHTML = Object.keys(DOCS)
+    .map((k) => `<li><i style="background:${DOCS[k].color}"></i>${docNombre(k)}</li>`).join(""); };
 
   function barajar(a) {
     a = [...a];
@@ -364,12 +374,13 @@
 
   function pintarInsignias(el, actual) {
     el.innerHTML = `
-      <p class="etiqueta">Tu resultado en ${N_PREGUNTAS} preguntas</p>
+      <p class="etiqueta">${L(`Tu resultado en ${N_PREGUNTAS} preguntas`, `Your result in ${N_PREGUNTAS} questions`)}</p>
       <ul class="insignias">${[...INSIGNIAS].reverse().map((i) => {
         const veces = coleccion[i.id] || 0;
         const clase = ["insignia", veces ? "ganada" : "", i.id === actual ? "nueva" : ""].join(" ");
-        return `<li class="${clase}" title="${i.nombre}: ${i.requisito} aciertos">
-          <span class="sello">${i.marca}</span><b>${i.nombre}</b><small>${i.requisito}${veces ? ` · ×${veces}` : ""}</small></li>`;
+        const nombre = L(i.nombre, i.en), req = L(i.requisito, i.reqEn);
+        return `<li class="${clase}" title="${nombre}: ${req} ${L("aciertos", "correct")}">
+          <span class="sello">${i.marca}</span><b>${nombre}</b><small>${req}${veces ? ` · ×${veces}` : ""}</small></li>`;
       }).join("")}</ul>`;
   }
 
@@ -418,8 +429,7 @@
     juego.respondida = false;
     const total = juego.preguntas.length;
     $("#serie").innerHTML = `${String(juego.i + 1).padStart(2, "0")}<small>/${String(total).padStart(2, "0")}</small>`;
-    $("#meta").textContent = `Nivel ${p.nivel} · ${p.cita.documento}`;
-    $("#puntos").textContent = `${juego.puntos} pts`;
+    pintarCabeza(p);
     $("#enunciado").classList.toggle("largo", p.enunciado.length > 140);   // los dilemas son escenarios: letra un poco menor
     ruleta($("#enunciado"), p.enunciado);
     $("#veredicto").hidden = true;
@@ -441,6 +451,11 @@
     ops.firstChild.focus({ preventScroll: true });
   }
 
+  function pintarCabeza(p) {
+    $("#meta").textContent = `${L("Nivel", "Level")} ${p.nivel} · ${docDeNombre(p.cita.documento)}`;
+    $("#puntos").textContent = `${juego.puntos} pts`;
+  }
+
   // a la izquierda: una píldora por concepto revisado en el ciclo, con ✓ (acertado alguna vez en el ciclo) o ✗
   function marcarRevisados(ids, bien) {
     const lista = $("#revisados-lista");
@@ -459,7 +474,7 @@
       const ok = bien || juego.dominados.has(id);
       b.classList.toggle("bien", ok); b.classList.toggle("mal", !ok);
       b.querySelector(".marca").textContent = ok ? "✓" : "✗";
-      b.setAttribute("aria-label", `${n.label}: ${ok ? "acertado" : "fallado"}. Ver ficha`);
+      b.setAttribute("aria-label", `${n.label}: ${ok ? L("acertado", "correct") : L("fallado", "missed")}. ${L("Ver ficha", "See card")}`);
     });
     lista.scrollTop = lista.scrollHeight;
   }
@@ -492,18 +507,29 @@
       Nube.estado(p.conceptos.filter((c) => !juego.dominados.has(c)), "fallado");
     }
     marcarRevisados(p.conceptos, bien);
+    juego.bien = bien;
+    pintarVeredicto(p);
+    $("#veredicto").hidden = false;
+    $("#siguiente").focus({ preventScroll: true });
+    // si la explicación no cabe (celular), baja el panel hasta el botón para seguir
+    $("#siguiente").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  // textos del veredicto: se repintan al cambiar de idioma
+  function pintarVeredicto(p) {
+    const bien = juego.bien;
     const res = $("#resultado");
     res.className = "resultado " + (bien ? "bien" : "mal");
     res.textContent = bien
-      ? (juego.racha >= 3 ? `Bien. Racha de ${juego.racha} ×1,5` : "Bien.")
-      : "Esta vez no.";
-    // los dilemas cierran con «Para pensar: …»: va en su propio renglón
-    const [texto, pensar] = p.explicacion.split(/\s*Para pensar:\s*/);
+      ? (juego.racha >= 3 ? L(`Bien. Racha de ${juego.racha} ×1,5`, `Right. ${juego.racha} in a row ×1.5`) : L("Bien.", "Right."))
+      : L("Esta vez no.", "Not this time.");
+    // los dilemas cierran con «Para pensar: …» («Think about it: …» en inglés): va en su propio renglón
+    const [texto, pensar] = p.explicacion.split(/\s*(?:Para pensar|Think about it):\s*/);
     $("#explicacion").textContent = texto;
     if (pensar) {
       const q = document.createElement("span");
       q.className = "para-pensar";
-      q.innerHTML = "<b>Para pensar</b> ";
+      q.innerHTML = `<b>${L("Para pensar", "Think about it")}</b> `;
       q.append(pensar);
       $("#explicacion").append(q);
     }
@@ -511,7 +537,7 @@
     if (p.que_hacer) {
       const h = document.createElement("span");
       h.className = "para-pensar que-hacer";
-      h.innerHTML = "<b>Qué hacer en una situación similar</b> ";
+      h.innerHTML = `<b>${L("Qué hacer en una situación similar", "What to do in a similar situation")}</b> `;
       h.append(p.que_hacer);
       $("#explicacion").append(h);
     }
@@ -523,15 +549,13 @@
       r.append(p.relacion.texto);
       $("#explicacion").append(r);
     }
+    const lin = L(`Lineamientos ${p.cita.documento}`, `${docDeNombre(p.cita.documento)} Guidelines`), pag = L("pág.", "p.");
     $("#cita").textContent = p.cita.apartado
-      ? `Lineamientos ${p.cita.documento} · ${p.cita.apartado}, pág. ${p.cita.pagina}`
-      : `Lineamientos ${p.cita.documento}, pág. ${p.cita.pagina}`;
+      ? `${lin} · ${apartado(p.cita.apartado)}, ${pag} ${p.cita.pagina}`
+      : `${lin}, ${pag} ${p.cita.pagina}`;
     $("#puntos").textContent = `${juego.puntos} pts`;
-    $("#siguiente").firstChild.textContent = juego.i + 1 < juego.preguntas.length ? "Siguiente " : "Ver mis resultados ";
-    $("#veredicto").hidden = false;
-    $("#siguiente").focus({ preventScroll: true });
-    // si la explicación no cabe (celular), baja el panel hasta el botón para seguir
-    $("#siguiente").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    $("#siguiente").firstChild.textContent = juego.i + 1 < juego.preguntas.length
+      ? L("Siguiente ", "Next ") : L("Ver mis resultados ", "See my results ");
   }
 
   function siguiente() {
@@ -545,11 +569,17 @@
     const insignia = insigniaDe(juego.aciertos);
     coleccion[insignia.id] = (coleccion[insignia.id] || 0) + 1;
     guardar("tita.insignias", JSON.stringify(coleccion));
-    const rango = `Tu resultado: ${insignia.nombre}`;
     const mejorPrevio = Number(leer("tita.mejor") || 0);
-    const mejor = Math.max(mejorPrevio, juego.puntos);
-    guardar("tita.mejor", String(mejor));
+    juego.mejor = Math.max(mejorPrevio, juego.puntos);
+    guardar("tita.mejor", String(juego.mejor));
+    juego.insignia = insignia;
+    pintarCierre();
+    ir("cierre");
+  }
 
+  function pintarCierre() {
+    const insignia = juego.insignia, mejor = juego.mejor;
+    const rango = `${L("Tu resultado", "Your result")}: ${L(insignia.nombre, insignia.en)}`;
     $("#total").textContent = juego.puntos;
     $("#rango").innerHTML = `<span>${rango}</span>`;
     $("#aciertos").textContent = `${juego.aciertos}/${juego.preguntas.length}`;
@@ -557,12 +587,11 @@
     $("#mejor").textContent = mejor;
     const lista = (ids) => ids.length
       ? ids.slice(0, 6).map((i) => `<span>${Nube.nodo(i)?.label ?? i}</span>`).join(" ")
-        + (ids.length > 6 ? ` <span>y ${ids.length - 6} más</span>` : "")
+        + (ids.length > 6 ? ` <span>${L(`y ${ids.length - 6} más`, `and ${ids.length - 6} more`)}</span>` : "")
       : `<span>—</span>`;
     $("#dominados").innerHTML = lista([...juego.dominados]);
     $("#explorar").innerHTML = lista([...juego.fallados]);
     pintarInsignias($("#progreso-cierre"), insignia.id);
-    ir("cierre");
   }
 
   async function compartir() {
@@ -588,10 +617,10 @@
     x.fillStyle = "#f7c733"; x.fillRect(64, H - 142, rw + 16, 58);
     x.fillStyle = "#000"; x.fillText(rango, 72, H - 100);
     x.font = '400 26px "Jost", sans-serif'; x.fillStyle = "#6b6b6b";
-    x.fillText("Lineamientos de IA · Universidad El Bosque", 72, H - 56);
+    x.fillText(L("Lineamientos de IA · Universidad El Bosque", "AI Guidelines · Universidad El Bosque"), 72, H - 56);
     c.toBlob((b) => {
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(b); a.download = "mis-resultados.png";
+      a.href = URL.createObjectURL(b); a.download = L("mis-resultados.png", "my-results.png");
       a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     });
   }
@@ -615,7 +644,7 @@
     const VISIBLES = () => (innerWidth < 860 ? 3 : 7);       // renglones a cada lado del centro
 
     function crear() {
-      items = [...GRAFO.nodes].sort((a, b) => a.label.localeCompare(b.label, "es"));
+      items = [...GRAFO.nodes].sort((a, b) => a.label.localeCompare(b.label, idioma));
       n = items.length;
       lista.innerHTML = "";
       els = items.map((it) => {
@@ -715,7 +744,8 @@
       if (enfocar && elegidos.length) Nube.enfocar([elegidos[elegidos.length - 1]]);
     }
     function pista() {
-      $("#rueda-desc").textContent = "Elige un concepto para verlo en la esfera. Cada uno que elijas se une con el anterior.";
+      $("#rueda-desc").textContent = L("Elige un concepto para verlo en la esfera. Cada uno que elijas se une con el anterior.",
+        "Choose a concept to see it on the sphere. Each one you choose links to the previous one.");
       $("#rueda-mapa").hidden = true;
       $("#rueda-limpiar").hidden = true;
     }
@@ -811,8 +841,15 @@
       }, 1400);
     }
 
+    // al cambiar de idioma: mismos conceptos, nombres y descripción en el idioma nuevo
+    function renombrar() {
+      els.forEach((el, i) => { el.textContent = items[i].label; });
+      const ult = items.find((it) => it.id === elegidos[elegidos.length - 1]);
+      if (ult) $("#rueda-desc").textContent = ult.descripcion || ""; else pista();
+    }
+
     return {
-      verEnMapa, limpiar, pista, intro,
+      verEnMapa, limpiar, pista, intro, renombrar,
       elegirId(id) { const i = items.findIndex((it) => it.id === id); if (i >= 0) elegir(i); },
       iniciar() { crear(); requestAnimationFrame(pintar); },
       activar() { pintarEsfera(false); },   // al volver al inicio, recupera el recorrido
@@ -820,7 +857,8 @@
   })();
 
   /* ================= Ficha de concepto (mapa) ================= */
-  const CORTO = { GEN: "Generales", ENS: "Enseñanza", CIE: "CTeI", EXT: "Extensión", GES: "Gestión" };
+  const CORTO = { GEN: "Generales", ENS: "Enseñanza", CIE: "Investigación", EXT: "Extensión", GES: "Gestión" };
+  const CORTO_EN = { GEN: "General", ENS: "Teaching", CIE: "Research", EXT: "Outreach", GES: "Management" };
 
   // la misma ficha sirve en el mapa y en el inicio (al elegir un concepto en la rueda)
   function abrirFicha(n, enInicio = false) {
@@ -848,15 +886,16 @@
 
   function llenarFicha(n) {
     const d = DOCS[n.doc_principal];
-    $("#ficha-doc").innerHTML = `<i style="background:${d.color}"></i>Sobre todo en ${d.nombre}`;
+    $("#ficha-doc").innerHTML = `<i style="background:${d.color}"></i>${L("Sobre todo en", "Mostly in")} ${docNombre(n.doc_principal)}`;
     $("#ficha-titulo").textContent = n.label;
     $("#ficha-desc").textContent = n.descripcion || "";
-    $("#ficha-evidencia").textContent = n.evidencia ? `«${n.evidencia}»` : "";
-    $("#ficha-fuente").textContent = n.cita ? `Lineamientos ${n.cita.documento}, pág. ${n.cita.pagina}` : "";
+    $("#ficha-evidencia").textContent = n.evidencia ? L(`«${n.evidencia}»`, `“${n.evidencia}”`) : "";
+    $("#ficha-fuente").textContent = n.cita ? L(`Lineamientos ${n.cita.documento}, pág. ${n.cita.pagina}`,
+      `${docDeNombre(n.cita.documento)} Guidelines, p. ${n.cita.pagina}`) : "";
     const docs = Object.entries(n.documentos).sort((a, b) => b[1] - a[1]);
     const max = docs[0][1];
     $("#ficha-docs").innerHTML = docs.map(([k, c]) =>
-      `<li><span>${CORTO[k]}</span><b style="--c:${DOCS[k].color};width:${(100 * c) / max}%"></b><span>${c}</span></li>`).join("");
+      `<li><span>${L(CORTO[k], CORTO_EN[k])}</span><b style="--c:${DOCS[k].color};width:${(100 * c) / max}%"></b><span>${c}</span></li>`).join("");
     // relaciones del Excel: cada una con su explicación
     const rel = GRAFO.links.filter((l) => l.source === n.id || l.target === n.id)
       .sort((a, b) => b.peso - a.peso)
@@ -870,9 +909,13 @@
       $("#ficha-rel").append(li);
     });
     const nq = PREGUNTAS.filter((p) => p.conceptos.includes(n.id)).length;
-    $("#ficha-pie").textContent = `Aparece en ${n.peso} fragmentos de los lineamientos` +
-      (nq ? ` y en ${nq} ${nq === 1 ? "pregunta" : "preguntas"} del juego.` : ".") +
-      ` Tiene ${rel.length} ${rel.length === 1 ? "relación" : "relaciones"} en el mapa.`;
+    $("#ficha-pie").textContent = idioma === "en"
+      ? `Appears in ${n.peso} passages of the guidelines` +
+        (nq ? ` and in ${nq} ${nq === 1 ? "question" : "questions"} of the game.` : ".") +
+        ` It has ${rel.length} ${rel.length === 1 ? "relationship" : "relationships"} on the map.`
+      : `Aparece en ${n.peso} fragmentos de los lineamientos` +
+        (nq ? ` y en ${nq} ${nq === 1 ? "pregunta" : "preguntas"} del juego.` : ".") +
+        ` Tiene ${rel.length} ${rel.length === 1 ? "relación" : "relaciones"} en el mapa.`;
     $("#ficha").hidden = false;
     document.body.classList.add("con-ficha");
     $("#ficha").scrollTop = 0;
@@ -971,69 +1014,367 @@
   }
 
   /* ================= Historias: la vitrina es la portada; cada tarjeta abre un artículo ================= */
-  let HISTORIAS = [], filtro = "Todas";
-  const dominio = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return url; } };
+  let HISTORIAS = [], GRUPOS = [];
 
-  // color de cada tema, dentro de la paleta del sitio
-  const COLOR_TEMA = { Salud: "naranja", Formación: "amarillo", Investigación: "azul", Creación: "verde" };
-  const flecha = `<span class="vt-flecha" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+  /* ---- Idioma del sitio: español (original) o inglés (traducción hecha a mano).
+     Los textos fijos del HTML llevan data-t / data-t-aria / data-t-ph: su versión en español es la del propio
+     HTML (se guarda al cambiar por primera vez) y la inglesa está en TXT.en. Los datos (conceptos, relaciones,
+     preguntas e historias) vienen de data/*-en.json y se cambian en su sitio, guardando el español aparte. ---- */
+  const TXT = {
+    es: { leer: "Leer historia", verMas: "Ver más", volver: "← Historias", imagen: "Imagen", saberMas: "Para saber más",
+      cuida: "¿Cómo se cuida el uso de la IA en proyectos como este? Los lineamientos de la Universidad lo explican.",
+      otras: "Otras historias", cIr: "Navegar los lineamientos" },
+    en: { leer: "Read story", verMas: "See more", volver: "← Stories", imagen: "Image", saberMas: "Learn more",
+      cuida: "How is the use of AI safeguarded in projects like this? The University's guidelines explain it.",
+      otras: "Other stories",
+      // textos fijos del HTML
+      portada: "Universidad El Bosque · home", secciones: "Sections", nubeAria: "Concept map of the guidelines",
+      tabHistorias: "Stories", tabJuega: "Play", tabConsulta: "Ask", tabAcerca: "About",
+      hTitulo: "Stories of artificial intelligence at Universidad El Bosque",
+      cTag: "AI guidelines", cTitulo: "How much do you know about AI?", cTexto: "Answer scenarios, explore the concept map and consult the documents.",
+      cIr: "Browse the guidelines", dialAria: "Story topics: use the arrow keys to turn",
+      iniTitulo: '<span class="t1">How much do you know about</span><span class="t2">AI?</span>',
+      iniNota: "Based on Universidad El Bosque's AI Guidelines, let's see how much you know about using AI in university life.",
+      iniDiez: "There are <strong>10 scenarios</strong> from university life to put what you know about AI use into practice.",
+      empezar: 'Take the test <span aria-hidden="true">→</span>', rolT: "What is your role?", rolAnt: "Previous role", rolSig: "Next role",
+      revisados: "Concepts reviewed", ruedaAria: "Concepts in the guidelines", ruedaLista: "Concepts: use the arrow keys to browse",
+      concAnt: "Previous concept", concSig: "Next concept",
+      verMapa: 'See on the map <span aria-hidden="true">→</span>', limpiar: "Start another path",
+      resultados: "Results", aciertos: "Correct", racha: "Best streak", mejor: "Best score",
+      dominados: "Mastered", explorar: "To explore", otra: "Play again", compartir: "Share my results",
+      verTuMapa: "Explore your concept map",
+      conTitulo: "Ask the <em>guidelines</em>.", conNota: "Ask in your own words about Universidad El Bosque's AI Guidelines.",
+      chatHola: "Hi. What would you like to know about the AI guidelines?", chatPh: "Type your question…", chatAria: "Your question",
+      enviar: 'Send <span aria-hidden="true">→</span>', descarga: "Download the guidelines",
+      dGEN: "General", dENS: "Teaching and Learning", dCIE: "Science, Technology and Innovation",
+      dEXT: "Outreach and Continuing Education", dGES: "Institutional Management",
+      faq: "Frequently asked questions",
+      fq1: "Can I use AI in my assignments?",
+      fa1: "It depends on the activity. The guidelines ask for each activity to have a clear rule: you should know whether you can use AI, what for, what you have to declare and what will be assessed. That instruction is usually in the syllabus, the assignment guide or the rubric.",
+      fs1: "Teaching and Learning, p. 20",
+      fq2: "When do I have to declare that I used AI?",
+      fa2: "When AI had an effect on what you submit, what is assessed, published or deposited in a repository: for example, if you used it to write or rewrite sections, translate, generate tables or images, debug code or check references. Declaring it does not mean you misused it: it means you report what support you received and take responsibility for the result.",
+      fs2: "Teaching and Learning, p. 15",
+      fq3: "How do I write that declaration?",
+      fa3: "For occasional support, a short sentence is enough, like the one the guidelines suggest: “To prepare this work I used the tool [name] as support for [describe the use]. I reviewed, adjusted and validated the final content. I take responsibility for the work submitted.” If the use was broader, the declaration should be more precise.",
+      fs3: "Teaching and Learning, p. 16",
+      fq4: "What information should I not put into an AI tool?",
+      fa4: "You must not upload information to tools whose terms allow them to store it, use it for training or pass it on to third parties. That includes personal and sensitive data, medical records, identifiable recordings or images, grades, students' work, internal documents and non-public institutional information, unless there is authorization.",
+      fs4: "Teaching and Learning, p. 26",
+      fq5: "Can AI decide for me?",
+      fa5: "No. When AI is involved in something that can affect decisions, priorities or resources, the university requires human oversight: AI can provide information or support the analysis, but it does not replace judgment or responsibility. Its answers are not adopted automatically.",
+      fs5: "General, p. 25",
+      fq6: "Is what AI generates protected by copyright?",
+      fa6: "As a general rule, what an AI produces without enough human creative input may not meet the conditions to be a work protected by copyright. When there is significant human input, it is assessed under the law and the university's Intellectual Property Policy.",
+      fs6: "General, p. 28",
+      fq7: "Who are these guidelines for?",
+      fa7: "Students, teachers, researchers, managers and administrative staff who use, manage or develop AI. They also guide third parties linked to the university when they use institutional information, resources or services.",
+      fs7: "General, p. 10",
+      fq8: "Where do I ask if my question isn't here?",
+      fa8: 'You can write to the Institutional Committee of Artificial Intelligence Experts at <a href="mailto:comisionia@unbosque.edu.co">comisionia@unbosque.edu.co</a>, especially when it is not clear whether a use is allowed, whether it must be declared or which area should review the case.',
+      fs8: "Teaching and Learning, p. 33",
+      contacto1: 'For more information or questions: <a href="mailto:comisionia@unbosque.edu.co">comisionia@unbosque.edu.co</a>',
+      acTitulo: "About this site",
+      acNota1: "This microsite is an initiative of Universidad El Bosque to make the institutional artificial intelligence guidelines easier to consult and understand. It brings together the General Guidelines and four guidance documents on teaching and learning; science, technology and innovation; outreach and continuing education; and institutional management.",
+      acNota2: "In “Play” you can answer questions about situations that come up in university life. Each answer includes an explanation based on the guidelines. The concept map appears alongside the questions so you can look up related topics.",
+      acNota3: "In “Ask” you can ask questions, download the documents and read the frequently asked questions about each guideline. “Stories” presents initiatives and experiences involving the use of artificial intelligence at the University.",
+      contacto2: 'For questions about the guidelines, write to <a href="mailto:comisionia@unbosque.edu.co">comisionia@unbosque.edu.co</a>.',
+      documentos: "Documents", introCerrar: "Hide the map explanation", mapaT: "Concept map",
+      introTitulo: "A new way to navigate the guidelines",
+      introTexto: "Each dot is a concept from the five AI Guidelines documents. Its color shows the document where it appears most, its size how often it is mentioned, and each line is a relationship between two concepts that the game puts to the test.",
+      introUso: "Drag to turn. Tap a dot to read what the official text says.",
+      volverRes: '<span aria-hidden="true">↑</span> Your results', fichaCerrar: "Close card",
+      dondeAparece: "Where it appears", seRelaciona: "Related to", lema: "Vigilada Mineducación" },
+  };
+  let EN = null, EN_G = null, EN_Q = null, INTRO_ES = "";
+  const t = (k) => TXT[idioma][k] ?? TXT.es[k];
+  const enIngles = () => idioma === "en" && EN;
+  const tituloDe = (h) => (enIngles() && EN.historias[h.num]?.titulo) || h.titulo;
+  const parrafosDe = (h) => (enIngles() && EN.historias[h.num]?.parrafos) || h.parrafos;
+  const grupoNombre = (g) => (enIngles() && EN.grupos[GRUPOS.indexOf(g)]) || g;
+  const TITULO_ES = document.title, DESC_ES = document.querySelector('meta[name="description"]').content;
 
-  function pintarVitrina(datos) {
-    HISTORIAS = datos.historias;
-    $("#rv-intro").textContent = datos.intro;
-    const temas = ["Todas", ...new Set(HISTORIAS.map((h) => h.tema))];
-    $("#rv-filtros").innerHTML = temas.map((t) =>
-      `<button type="button" data-tema="${esc(t)}" aria-pressed="${t === filtro}"${t === filtro ? ' class="activa"' : ""}>${esc(t)}</button>`).join("");
-    pintarGrilla();
+  // textos fijos: el español es el del HTML; se guarda la primera vez que se cambia
+  function pintarTextosFijos() {
+    const en = idioma === "en";
+    document.querySelectorAll("[data-t]").forEach((el) => {
+      if (el._es === undefined) el._es = el.innerHTML;
+      el.innerHTML = en && TXT.en[el.dataset.t] !== undefined ? TXT.en[el.dataset.t] : el._es;
+    });
+    document.querySelectorAll("[data-t-aria]").forEach((el) => {
+      if (el._esAria === undefined) el._esAria = el.getAttribute("aria-label");
+      el.setAttribute("aria-label", en ? TXT.en[el.dataset.tAria] : el._esAria);
+    });
+    document.querySelectorAll("[data-t-ph]").forEach((el) => {
+      if (el._esPh === undefined) el._esPh = el.placeholder;
+      el.placeholder = en ? TXT.en[el.dataset.tPh] : el._esPh;
+    });
+    document.title = en ? "How much do you know about AI? · True or false" : TITULO_ES;
+    document.querySelector('meta[name="description"]').content = en ? "A game to learn Universidad El Bosque's AI Guidelines." : DESC_ES;
   }
 
-  // mosaico con ritmo: alterna tarjetas anchas (2 columnas) y altas (2 filas) entre las normales.
-  // Con «Todas», la forma y el orden de las historias están fijados para que las 7 filas queden llenas
-  // (la invitación es un círculo de 1×1; Creación Digital, la 12, va en el quinto puesto):
-  //  1: círculo + 01 ancha · 2: 02 + 03 ancha · 3: 04, 12, 05 · 4-5: 06 alta, 07, 08, 09 ancha · 6-7: 10 alta, 11 ancha, 13 ancha
-  const FORMA = { "01": "ancha", "03": "ancha", "06": "alta", "09": "ancha", "10": "alta", "11": "ancha", "13": "ancha" };
-  const ORDEN = ["01", "02", "03", "04", "12", "05", "06", "07", "08", "09", "10", "11", "13"];
-  function pintarGrilla() {
-    const todas = filtro === "Todas";
-    const lista = HISTORIAS.map((h, i) => ({ h, i })).filter(({ h }) => todas || h.tema === filtro)
-      .sort((a, b) => ORDEN.indexOf(a.h.num) - ORDEN.indexOf(b.h.num));
-    const primeraConImg = lista.find(({ h }) => h.imagen)?.i;
-    const forma = (h, i) => !h.imagen ? "normal" : todas ? (FORMA[h.num] || "normal") : (i === primeraConImg ? "ancha" : "normal");
-    const invitacion = !todas ? "" : `
-      <section class="vt-card vt-invita" aria-labelledby="lin-t">
-        <button class="vt-circulo" type="button" data-ir="inicio">
-          <span class="vt-tag">Lineamientos de IA</span>
-          <span class="vt-titulo" id="lin-t">¿Qué tanto sabes de IA?</span>
-          <span class="vt-texto">Responde situaciones, explora el mapa de conceptos y consulta los documentos.</span>
-          <span class="vt-circulo-ir">Navegar los lineamientos ${flecha}</span>
-        </button>
-      </section>`;
-    $("#rv-grilla").innerHTML = invitacion + lista.map(({ h, i }) => {
-      const color = COLOR_TEMA[h.tema] || "azul";
-      const cabeza = `<div class="vt-cabeza"><span class="vt-tag">${esc(h.tema)}</span><span class="vt-num">${h.num}</span></div>`;
-      const titulo = `<h2 class="vt-titulo">${esc(h.titulo)}</h2>`;
-      const f = forma(h, i);
-      if (f === "ancha") return `
-        <article class="vt-card vt-ancha" tabindex="0" role="link" data-historia="${i}">
-          <img src="${h.imagen}" alt="" loading="lazy" decoding="async">
-          <div class="vt-sobre">${cabeza}${titulo}<span class="vt-pie"><span>Leer historia</span>${flecha}</span></div>
-        </article>`;
-      if (h.imagen) return `
-        <article class="vt-card vt-partida vt-${color}${f === "alta" ? " vt-alta" : ""}" tabindex="0" role="link" data-historia="${i}">
+  // datos: cada objeto guarda su español en _es y recibe el texto del idioma elegido
+  function cambiar(obj, campos, en) {
+    if (!obj._es) obj._es = Object.fromEntries(campos.map((c) => [c, obj[c]]));
+    campos.forEach((c) => { if (obj._es[c] !== undefined) obj[c] = en && en[c] != null ? en[c] : obj._es[c]; });
+  }
+  function aplicarDatos() {
+    const en = idioma === "en";
+    if (GRAFO) {
+      GRAFO.nodes.forEach((d) => {
+        const tr = en && EN_G?.nodes[d.id];
+        cambiar(d, ["label", "descripcion", "evidencia"], tr);
+        const n = Nube.nodo(d.id);   // la esfera tiene su propia copia de cada concepto
+        if (n) ["label", "descripcion", "evidencia"].forEach((c) => (n[c] = d[c]));
+      });
+      GRAFO.links.forEach((l) => cambiar(l, ["explicacion"], en && EN_G?.links[l.id] ? { explicacion: EN_G.links[l.id] } : null));
+    }
+    PREGUNTAS.forEach((p) => {
+      const tr = en && EN_Q?.preguntas[p.id];
+      cambiar(p, ["enunciado", "explicacion", "que_hacer", "evidencia", "opciones"],
+        tr ? { enunciado: tr.e, explicacion: tr.x, que_hacer: tr.q, evidencia: tr.v, opciones: ["Yes", "No"] } : null);
+      if (p.relacion) cambiar(p.relacion, ["texto"], tr && tr.r ? { texto: tr.r } : null);
+    });
+  }
+
+  // repinta lo que está a la vista con el idioma nuevo
+  function repintar() {
+    pintarLeyenda(); pintarPie(); pintarRol(0); pintarMov();
+    if (GRAFO) Rueda.renombrar();
+    document.querySelectorAll("#revisados-lista [data-concepto]").forEach((b) => {
+      const n = Nube.nodo(b.dataset.concepto), ok = b.classList.contains("bien");
+      if (!n) return;
+      b.querySelector(".nombre").textContent = n.label;
+      b.setAttribute("aria-label", `${n.label}: ${ok ? L("acertado", "correct") : L("fallado", "missed")}. ${L("Ver ficha", "See card")}`);
+    });
+    const p = juego.preguntas[juego.i];
+    if (p) {
+      pintarCabeza(p);
+      clearTimeout(ruletaT);
+      $("#enunciado").innerHTML = `<span class="signo" aria-hidden="true">&gt;</span> ${esc(p.enunciado)}`;
+      [...$("#opciones").children].forEach((b, k) => { b.querySelector("span").textContent = p.opciones[k]; });
+      if (juego.respondida) pintarVeredicto(p);
+    }
+    if (juego.insignia) pintarCierre();
+    const f = $("#ficha");
+    if (!f.hidden && f.dataset.concepto && Nube.nodo(f.dataset.concepto)) llenarFicha(Nube.nodo(f.dataset.concepto));
+  }
+
+  async function ponerIdioma(nuevo) {
+    if (nuevo === "en" && !(EN && EN_G && EN_Q)) {
+      try {
+        [EN, EN_G, EN_Q] = await Promise.all(["historias-en", "graph-en", "questions-en"]
+          .map((f) => fetch(`data/${f}.json?v=${DATOS_V}`).then((r) => r.json())));
+      } catch (e) { nuevo = "es"; }
+    }
+    idioma = nuevo; guardar("tita.idioma", idioma);
+    document.documentElement.lang = idioma;
+    document.querySelectorAll(".idioma [data-idioma]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.idioma === idioma));
+    pintarTextosFijos();
+    aplicarDatos();
+    repintar();
+    if (!HISTORIAS.length) return;
+    $("#rv-intro").textContent = enIngles() ? EN.intro : INTRO_ES;
+    Dial.armar(GRUPOS.map(grupoNombre), mostrarTema);
+    if (temaActual >= 0) mostrarTema(temaActual);
+    const m = /^#historia-(\d+)$/.exec(location.hash);
+    if (m && !$("#rv-articulo").hidden) { pintarArticulo(HISTORIAS.findIndex((h) => h.num === m[1])); activarVideos($("#rv-articulo")); }
+  }
+  document.querySelectorAll(".idioma [data-idioma]").forEach((b) =>
+    b.addEventListener("click", () => { if (b.dataset.idioma !== idioma) ponerIdioma(b.dataset.idioma); }));
+  const dominio = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return url; } };
+
+  // color de cada grupo, dentro de la paleta del sitio (mismo orden que en historias.json)
+  const COLOR_GRUPO = ["azul", "naranja", "amarillo", "verde"];
+  const colorDe = (h) => COLOR_GRUPO[Math.max(0, GRUPOS.indexOf(h.grupo)) % COLOR_GRUPO.length];
+  const flecha = `<span class="vt-flecha" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+
+  // la vitrina: un dial de media luna con el círculo al centro; el tema sintonizado muestra sus tarjetas debajo
+  function pintarVitrina(datos) {
+    HISTORIAS = datos.historias;
+    GRUPOS = datos.grupos || [...new Set(HISTORIAS.map((h) => h.grupo))];
+    INTRO_ES = datos.intro;
+    $("#rv-intro").textContent = datos.intro;
+    Dial.armar(GRUPOS, mostrarTema);
+  }
+
+  // siempre se muestran todas las historias: el dial solo cambia el orden. Primero las del tema sintonizado
+  // y luego las de los temas que siguen en el dial (cada una con el color de su grupo)
+  let temaActual = -1;
+  function mostrarTema(k) {
+    temaActual = k;
+    const g = GRUPOS[k];
+    const todas = HISTORIAS.map((h, i) => ({ h, i }));
+    const orden = GRUPOS.map((_, j) => GRUPOS[(k + j) % GRUPOS.length]);
+    const lista = orden.flatMap((x) => todas.filter(({ h }) => h.grupo === x));
+    // por si alguna historia quedara sin grupo conocido, va al final
+    todas.forEach((x) => { if (!lista.includes(x)) lista.push(x); });
+    const caja = $("#rv-tema");
+    caja.innerHTML = `<h2 class="solo-lectores">${esc(grupoNombre(g))}</h2><div class="vt-grilla">${lista.map(({ h, i }) => tarjeta(h, i)).join("")}</div>`;
+    activarVideos(caja);
+    activarOla(caja.querySelector(".vt-grilla"));
+  }
+
+  /* Dial: los temas van sobre un arco alrededor del círculo, como la rueda de conceptos del juego.
+     pos es continuo (en «temas»); el tema cuyo desfase con pos es 0 está en la aguja (a la derecha del círculo).
+     Se gira con clic en un tema, rueda del mouse, arrastre o flechas; al detenerse, sintoniza el más cercano. */
+  const Dial = (() => {
+    const PASO = 34 * Math.PI / 180;      // ángulo entre temas sobre el arco
+    let n = 0, pos = 0, sintonizado = -1, alAvisar = () => {}, etiquetas = [], anim = 0, finAnim = 0;
+    const dial = $("#rv-dial"), cajaTemas = $("#rv-temas"), aro = dial.querySelector(".vt-aro"), invita = dial.querySelector(".vt-invita");
+    const modulo = (x, m) => ((x % m) + m) % m;
+
+    function armar(grupos, avisar) {
+      n = grupos.length; alAvisar = avisar;
+      // dos copias de cada tema: así el arco se ve continuo, como un tambor que da vueltas
+      cajaTemas.innerHTML = grupos.flatMap((g, k) => [0, 1].map((c) => `
+        <button class="vt-dial-op" type="button" role="option" data-k="${k}" data-copia="${c}" tabindex="-1"${c ? ' aria-hidden="true"' : ""}>
+          <span class="vt-dial-num">${String(k + 1).padStart(2, "0")}</span><span class="vt-dial-t">${esc(g)}</span>
+        </button>`)).join("");
+      etiquetas = [...cajaTemas.children];
+      colocar(); sintonizar();
+    }
+
+    // desfase de una etiqueta respecto a la aguja, en [-n/2, n/2) para la copia 0 y corrido n para la copia 1
+    function desfase(el) {
+      const base = modulo(Number(el.dataset.k) - pos + n / 2, n) - n / 2;
+      return el.dataset.copia === "1" ? (base < 0 ? base + n : base - n) : base;
+    }
+
+    function colocar() {
+      if (!n) return;
+      const W = dial.clientWidth, chico = W < 640;
+      const r = invita.offsetWidth / 2, R = r + (chico ? 22 : 64);
+      // celular: el círculo pegado al margen. Escritorio: el conjunto (círculo + arco + temas) va centrado
+      const anchoTxt = Math.min(360, W - 2 * r - (R - r) - 40);   // ancho típico del tema sintonizado, para centrar el conjunto
+      const cx = chico ? r : Math.max(r, (W - (2 * r + (R - r) + 30 + anchoTxt)) / 2 + r);
+      const cy = dial.clientHeight / 2;
+      invita.style.left = `${cx - r}px`; invita.style.top = `${cy - r}px`;
+      Object.assign(aro.style, { left: `${cx - R}px`, top: `${cy - R}px`, width: `${2 * R}px`, height: `${2 * R}px` });
+      etiquetas.forEach((el) => {
+        const d = desfase(el), a = Math.abs(d);
+        const visible = a < 2.15;
+        el.style.visibility = visible ? "visible" : "hidden";
+        if (!visible) return;
+        const ang = d * PASO;
+        const x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
+        const cerca = Math.max(0, 1 - a);                       // 1 en la aguja, 0 a un tema de distancia
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translateY(-50%)`;
+        el.style.opacity = Math.max(0, 1 - a * 0.36).toFixed(3);
+        el.style.setProperty("--cerca", cerca.toFixed(3));
+        el.style.maxWidth = `${Math.min(W - x - (chico ? 18 : 30), chico ? 999 : 440)}px`;
+        el.classList.toggle("en-aguja", a < 0.5);
+        el.setAttribute("aria-selected", a < 0.5 && el.dataset.copia === "0");
+      });
+    }
+
+    function sintonizar() {
+      const k = modulo(Math.round(pos), n);
+      if (k === sintonizado) return;
+      sintonizado = k;
+      cajaTemas.setAttribute("aria-activedescendant", "");
+      alAvisar(k);
+    }
+
+    // giro animado por tiempo (si la pestaña no anima, el respaldo deja el dial en su sitio igual)
+    function ir(destino) {
+      cancelAnimationFrame(anim); clearTimeout(finAnim);
+      const desde = pos, t0 = performance.now(), dur = quieto.matches ? 0 : 520;
+      const fin = () => { pos = destino; colocar(); sintonizar(); };
+      if (!dur) return fin();
+      const paso = (t) => {
+        const u = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - u, 3);
+        pos = desde + (destino - desde) * e; colocar();
+        if (u < 1) anim = requestAnimationFrame(paso); else fin();
+      };
+      anim = requestAnimationFrame(paso);
+      finAnim = setTimeout(() => { cancelAnimationFrame(anim); fin(); }, dur + 120);
+    }
+    const mover = (pasos) => ir(Math.round(pos) + pasos);
+
+    // clic en un tema: gira hasta dejarlo en la aguja
+    cajaTemas.addEventListener("click", (e) => {
+      const el = e.target.closest(".vt-dial-op");
+      if (!el || arrastre.movio) return;
+      ir(Math.round(pos + desfase(el)));
+    });
+    // rueda del mouse sobre los temas: un tema por gesto
+    let acumulado = 0, ultimaRueda = 0;
+    cajaTemas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const ahora = performance.now();
+      if (ahora - ultimaRueda > 260) acumulado = 0;
+      ultimaRueda = ahora; acumulado += e.deltaY;
+      if (Math.abs(acumulado) > 30) { mover(Math.sign(acumulado)); acumulado = 0; ultimaRueda = ahora + 200; }
+    }, { passive: false });
+    // arrastre vertical: el dial sigue al dedo y, al soltar, sintoniza el más cercano
+    const arrastre = { activo: false, movio: false, y0: 0, p0: 0 };
+    cajaTemas.addEventListener("pointerdown", (e) => {
+      Object.assign(arrastre, { activo: true, movio: false, y0: e.clientY, p0: pos });
+    });
+    addEventListener("pointermove", (e) => {
+      if (!arrastre.activo) return;
+      const dy = e.clientY - arrastre.y0;
+      if (Math.abs(dy) > 6) arrastre.movio = true;
+      if (arrastre.movio) { cancelAnimationFrame(anim); clearTimeout(finAnim); pos = arrastre.p0 - dy / 70; colocar(); }
+    });
+    addEventListener("pointerup", () => {
+      if (!arrastre.activo) return;
+      arrastre.activo = false;
+      if (arrastre.movio) { ir(Math.round(pos)); setTimeout(() => { arrastre.movio = false; }, 0); }
+    });
+    // escritorio: con el mouse cerca del borde de arriba o de abajo del arco, gira hacia ese lado y acelera
+    // (como la rueda de conceptos del juego); al alejarse del borde, sintoniza el tema más cercano a la aguja
+    let vel = 0, desde = 0, tPrev = 0, giro = 0;
+    function girarSolo(t) {
+      const dt = Math.min(t - (tPrev || t), 100); tPrev = t;
+      const acel = 1 + Math.min((t - desde) / 1000, 1.5);        // hasta 2,5 veces en 1,5 s
+      pos += vel * acel * dt / 1000; colocar();
+      giro = vel ? requestAnimationFrame(girarSolo) : 0;
+    }
+    function frenar() {
+      if (!vel) return;
+      vel = 0; cancelAnimationFrame(giro); giro = 0; ir(Math.round(pos));
+    }
+    dial.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || arrastre.activo || dial.clientWidth < 640) return;
+      const r = dial.getBoundingClientRect();
+      const cx = invita.offsetLeft + invita.offsetWidth / 2;
+      if (e.clientX - r.left < cx) return frenar();             // sobre el círculo no gira
+      const t = ((e.clientY - r.top) / r.height) * 2 - 1;      // -1 arriba · 1 abajo
+      const zona = 0.45;                                         // el 27 % de arriba y de abajo
+      const v = Math.abs(t) > zona ? Math.sign(t) * (0.6 + Math.pow((Math.abs(t) - zona) / (1 - zona), 2) * 2.4) : 0;   // 0,6 a 3 temas/s
+      if (!v) return frenar();
+      if (!vel) { cancelAnimationFrame(anim); clearTimeout(finAnim); desde = performance.now(); tPrev = 0; giro = requestAnimationFrame(girarSolo); }
+      vel = v;
+    });
+    dial.addEventListener("pointerleave", frenar);
+    cajaTemas.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); mover(1); }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); mover(-1); }
+    });
+    addEventListener("resize", colocar);
+    return { armar, colocar };
+  })();
+
+  const resumen = (p) => p.length > 170 ? p.slice(0, 160).replace(/\s+\S*$/, "") + "…" : p;
+  function tarjeta(h, i) {
+    const color = colorDe(h);
+    const cabeza = `<div class="vt-cabeza"><span class="vt-num">${h.num}</span></div>`;
+    const titulo = `<h2 class="vt-titulo">${esc(tituloDe(h))}</h2>`;
+    if (h.imagen) return `
+        <article class="vt-card vt-partida vt-${color}" tabindex="0" role="link" data-historia="${i}">
           <div class="vt-arriba">${cabeza}${titulo}</div>
           <div class="vt-foto">${h.video
             ? `<video class="vt-video" data-src="${h.video}" poster="${h.video_poster}" muted loop playsinline preload="none" aria-hidden="true"></video>`
-            : `<img src="${h.imagen}" alt="" loading="lazy" decoding="async">`}<span class="vt-pie"><span>Ver más</span>${flecha}</span></div>
+            : `<img src="${h.imagen}" alt="" loading="lazy" decoding="async">`}<span class="vt-pie"><span>${t("verMas")}</span>${flecha}</span></div>
         </article>`;
-      return `
+    return `
         <article class="vt-card vt-color vt-${color}" tabindex="0" role="link" data-historia="${i}">
           ${cabeza}${titulo}
-          <p class="vt-texto">${esc(h.parrafos[0].length > 170 ? h.parrafos[0].slice(0, 160).replace(/\s+\S*$/, "") + "…" : h.parrafos[0])}</p>
-          <span class="vt-pie"><span>Leer historia</span>${flecha}</span>
+          <p class="vt-texto">${esc(resumen(parrafosDe(h)[0]))}</p>
+          <span class="vt-pie"><span>${t("leer")}</span>${flecha}</span>
         </article>`;
-    }).join("");
-    activarVideos($("#rv-grilla"));
-    activarOla($("#rv-grilla"));
   }
 
   // al hacer scroll, cada tarjeta que entra a la vista gira sobre sí misma como un naipe;
@@ -1070,25 +1411,25 @@
 
   function pintarArticulo(i) {
     const h = HISTORIAS[i];
-    const [bajada, ...cuerpo] = h.parrafos;
+    const [bajada, ...cuerpo] = parrafosDe(h);
     const enlaces = h.enlaces.map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(dominio(u))} <span aria-hidden="true">↗</span></a></li>`).join("");
     const otras = HISTORIAS.map((o, j) => j === i ? "" :
-      `<li><button type="button" data-historia="${j}"><span class="rv-num">${o.num}</span><small>${esc(o.tema)}</small>${esc(o.titulo)}</button></li>`).join("");
+      `<li><button type="button" data-historia="${j}"><span class="rv-num">${o.num}</span><small>${esc(grupoNombre(o.grupo))}</small>${esc(tituloDe(o))}</button></li>`).join("");
     $("#rv-articulo").innerHTML = `
-      <button class="pildora art-volver" type="button" data-volver>← Historias</button>
-      <div class="art-cabeza"><span class="rv-num">${h.num}</span><span class="rv-tag">${esc(h.tema)}</span></div>
-      <h1 class="art-titulo">${esc(h.titulo)}</h1>
+      <button class="pildora art-volver" type="button" data-volver>${t("volver")}</button>
+      <div class="art-cabeza"><span class="rv-num">${h.num}</span><span class="rv-tag">${esc(grupoNombre(h.grupo))}</span></div>
+      <h1 class="art-titulo">${esc(tituloDe(h))}</h1>
       ${h.video
         ? `<figure class="art-figura"><video data-src="${h.video}" poster="${h.video_poster}" muted loop playsinline controls preload="none"></video></figure>`
-        : h.imagen ? `<figure class="art-figura"><img src="${h.imagen}" alt="">${h.imagen_fuente ? `<figcaption>Imagen: ${esc(dominio(h.imagen_fuente))}</figcaption>` : ""}</figure>` : ""}
+        : h.imagen ? `<figure class="art-figura"><img src="${h.imagen}" alt="">${h.imagen_fuente ? `<figcaption>${t("imagen")}: ${esc(dominio(h.imagen_fuente))}</figcaption>` : ""}</figure>` : ""}
       <p class="art-bajada">${esc(bajada)}</p>
       <div class="art-cuerpo">${cuerpo.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
-      ${enlaces ? `<div class="art-fuentes"><p class="etiqueta">Para saber más</p><ul>${enlaces}</ul></div>` : ""}
+      ${enlaces ? `<div class="art-fuentes"><p class="etiqueta">${t("saberMas")}</p><ul>${enlaces}</ul></div>` : ""}
       <div class="art-lineamientos">
-        <p>¿Cómo se cuida el uso de la IA en proyectos como este? Los lineamientos de la Universidad lo explican.</p>
-        <button class="pildora oscura" type="button" data-ir="inicio">Navegar los lineamientos <span aria-hidden="true">→</span></button>
+        <p>${t("cuida")}</p>
+        <button class="pildora oscura" type="button" data-ir="inicio">${t("cIr")} <span aria-hidden="true">→</span></button>
       </div>
-      <nav class="art-otras" aria-label="Otras historias"><p class="etiqueta">Otras historias</p><ul>${otras}</ul></nav>`;
+      <nav class="art-otras" aria-label="${t("otras")}"><p class="etiqueta">${t("otras")}</p><ul>${otras}</ul></nav>`;
   }
 
   // la dirección (#historia-02) decide qué se ve: así funciona el botón «atrás» del navegador
@@ -1099,6 +1440,7 @@
     $("#rv-articulo").hidden = i < 0;
     if (i >= 0) { pintarArticulo(i); activarVideos($("#rv-articulo")); }
     $("#historias").scrollTop = 0;
+    if (i < 0) requestAnimationFrame(() => Dial.colocar());   // el dial se mide cuando la portada ya está a la vista
   }
   const abrirHistoria = (i) => { location.hash = `historia-${HISTORIAS[i].num}`; };
   addEventListener("hashchange", () => {
@@ -1106,18 +1448,13 @@
     else if (document.body.dataset.vista === "historias") mostrarHistoria(location.hash);
   });
   $("#historias").addEventListener("click", (e) => {
-    const t = e.target.closest("[data-historia], [data-volver], [data-tema], [data-ir]");
+    const t = e.target.closest("[data-historia], [data-volver], [data-ir]");
     if (!t) return;
     // «Navegar los lineamientos»: el de la portada ya lo maneja el manejador general de [data-ir];
     // el del artículo se crea después, así que se atiende aquí
-    if (t.dataset.ir) { if (t.closest("#rv-articulo, #rv-grilla")) ir(t.dataset.ir); return; }
+    if (t.dataset.ir) { if (t.closest("#rv-articulo")) ir(t.dataset.ir); return; }
     if (t.dataset.volver !== undefined) { history.pushState(null, "", location.pathname); mostrarHistoria(""); }
     else if (t.dataset.historia !== undefined) abrirHistoria(Number(t.dataset.historia));
-    else if (t.closest("#rv-filtros")) {
-      filtro = t.dataset.tema;
-      $("#rv-filtros").querySelectorAll("button").forEach((b) => { b.classList.toggle("activa", b === t); b.setAttribute("aria-pressed", b === t); });
-      pintarGrilla();
-    }
   });
   $("#historias").addEventListener("keydown", (e) => {
     const t = e.target.closest("[data-historia][role=link]");
@@ -1138,20 +1475,42 @@
     if (!q) return;
     mensaje(q, "yo");
     $("#pregunta").value = "";
-    setTimeout(() => mensaje("Gracias por tu pregunta. Todavía no estoy conectado, así que no puedo responderla. " +
-      "Cuando esté listo, responderé con la cita exacta del documento y la página.", "bot"), 450);
+    setTimeout(() => mensaje(L("Gracias por tu pregunta. Todavía no estoy conectado, así que no puedo responderla. " +
+      "Cuando esté listo, responderé con la cita exacta del documento y la página.",
+      "Thanks for your question. I'm not connected yet, so I can't answer it. " +
+      "When I'm ready, I'll answer with the exact quote from the document and the page."), "bot"), 450);
   });
 
 
   document.querySelectorAll("[data-ir]").forEach((b) =>
     b.addEventListener("click", (e) => { e.preventDefault(); ir(b.dataset.ir); }));
-  // sin selector de rol: cada ciclo mezcla preguntas de los cinco documentos
-  $("#empezar").addEventListener("click", () => empezar("todos"));
+  // selector de rol bajo «Tomar el test»: el 70 % de las preguntas sale del documento del rol
+  const ROLES = [["estudiante", "Estudiante", "Student"], ["profesor", "Profesor", "Teacher"], ["investigador", "Investigador", "Researcher"], ["administrativo", "Administrativo", "Administrative staff"]];
+  let rolI = Math.max(0, ROLES.findIndex(([r]) => r === leer("tita.rol")));
+  function pintarRol(dir) {
+    const el = $("#rol-actual");
+    el.textContent = L(ROLES[rolI][1], ROLES[rolI][2]);
+    el.classList.remove("cambia-sig", "cambia-ant");
+    if (dir) { void el.offsetWidth; el.classList.add(dir > 0 ? "cambia-sig" : "cambia-ant"); }
+  }
+  const moverRol = (dir) => { rolI = (rolI + dir + ROLES.length) % ROLES.length; pintarRol(dir); guardar("tita.rol", ROLES[rolI][0]); };
+  $("#rol-ant").addEventListener("click", () => moverRol(-1));
+  $("#rol-sig").addEventListener("click", () => moverRol(1));
+  $(".caja-rol").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); moverRol(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); moverRol(1); }
+  });
+  pintarRol(0);
+  $("#empezar").addEventListener("click", () => empezar(ROLES[rolI][0]));
   $("#siguiente").addEventListener("click", siguiente);
   $("#otra").addEventListener("click", () => empezar(juego.rol));
   $("#compartir").addEventListener("click", compartir);
   const btnMov = $("#movimiento");
-  const pintarMov = () => { btnMov.setAttribute("aria-pressed", pausado); btnMov.title = pausado ? "Reanudar movimiento" : "Pausar movimiento"; };
+  const pintarMov = () => {
+    btnMov.setAttribute("aria-pressed", pausado);
+    btnMov.title = pausado ? L("Reanudar movimiento", "Resume motion") : L("Pausar movimiento", "Pause motion");
+    btnMov.querySelector(".sr").textContent = btnMov.title;
+  };
   btnMov.addEventListener("click", () => { pausado = !pausado; pintarMov(); });
   pintarMov();
 
@@ -1159,6 +1518,8 @@
     if (document.body.dataset.vista !== "quiz" || e.metaKey || e.ctrlKey) return;
     if (!juego.respondida && (e.key === "1" || e.key === "2")) responder(Number(e.key) - 1);
   });
+
+  const pintarPie = () => { if (GRAFO) $("#pie").textContent = L(`${GRAFO.nodes.length} conceptos · 5 documentos`, `${GRAFO.nodes.length} concepts · 5 documents`); };
 
   /* ================= Arranque ================= */
   async function arrancar() {
@@ -1175,7 +1536,7 @@
     });
     try {
       await datos;
-      $("#pie").textContent = `${GRAFO.nodes.length} conceptos · 5 documentos`;
+      pintarPie();
     } catch (e) {
       cont.textContent = "sin datos";
       console.error(e);

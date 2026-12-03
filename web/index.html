@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261202b">
+<link rel="stylesheet" href="style.css?v=20261203h">
 </head>
 <body data-vista="carga">
 
@@ -18,30 +18,42 @@
 </div>
 
 <header class="barra">
-  <a class="marca" href="#" data-ir="historias" aria-label="Universidad El Bosque · portada"><img src="img/bosque-logo.svg" alt="" width="1108" height="317"></a>
-  <nav class="pestanas" aria-label="Secciones">
-    <button class="pestana" data-ir="historias" aria-current="page"><span>Historias</span><sup>1</sup></button>
-    <button class="pestana" data-ir="inicio"><span>Juega</span><sup>2</sup></button>
-    <button class="pestana" data-ir="consulta"><span>Consulta</span><sup>3</sup></button>
-    <button class="pestana" data-ir="acerca"><span>Acerca</span><sup>4</sup></button>
+  <a class="marca" href="#" data-ir="historias" aria-label="Universidad El Bosque · portada" data-t-aria="portada"><img src="img/bosque-logo.svg" alt="" width="1108" height="317"></a>
+  <nav class="pestanas" aria-label="Secciones" data-t-aria="secciones">
+    <button class="pestana" data-ir="historias" aria-current="page"><span data-t="tabHistorias">Historias</span><sup>1</sup></button>
+    <button class="pestana" data-ir="inicio"><span data-t="tabJuega">Juega</span><sup>2</sup></button>
+    <button class="pestana" data-ir="consulta"><span data-t="tabConsulta">Consulta</span><sup>3</sup></button>
+    <button class="pestana" data-ir="acerca"><span data-t="tabAcerca">Acerca</span><sup>4</sup></button>
   </nav>
+  <div class="idioma" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="es" aria-pressed="true" lang="es">ES</button><button type="button" data-idioma="en" aria-pressed="false" lang="en">EN</button>
+  </div>
   <button class="punto" id="movimiento" aria-pressed="false" title="Pausar movimiento"><i></i><span class="sr">Pausar movimiento</span></button>
 </header>
 
-<canvas id="nube" aria-label="Mapa de conceptos de los lineamientos" role="img"></canvas>
+<canvas id="nube" aria-label="Mapa de conceptos de los lineamientos" role="img" data-t-aria="nubeAria"></canvas>
 
 
 <main>
   <!-- Inicio -->
   <section class="panel" id="inicio" aria-labelledby="inicio-t">
-    <h1 class="globo" id="inicio-t"><span class="t1">¿Qué tanto sabes de</span><span class="t2">IA?</span></h1>
-    <p class="nota">Con base en los Lineamientos de IA de la Universidad El Bosque, vamos a revisar cuánto sabes sobre cómo usar la IA en la vida universitaria.</p>
-    <button class="pildora oscura" id="empezar">Tomar el test <span aria-hidden="true">→</span></button>
+    <h1 class="globo" id="inicio-t" data-t="iniTitulo"><span class="t1">¿Qué tanto sabes de</span><span class="t2">IA?</span></h1>
+    <p class="nota" data-t="iniNota">Con base en los Lineamientos de IA de la Universidad El Bosque, vamos a revisar cuánto sabes sobre cómo usar la IA en la vida universitaria.</p>
+    <p class="nota diez" data-t="iniDiez">Son <strong>10 escenarios</strong> de la vida universitaria para poner en práctica lo que sabes sobre los usos de la IA.</p>
+    <button class="pildora oscura" id="empezar" data-t="empezar">Tomar el test <span aria-hidden="true">→</span></button>
+    <div class="rol-inicio">
+      <p class="etiqueta" id="rol-t" data-t="rolT">¿Qué rol tienes?</p>
+      <div class="caja-rol" role="group" aria-labelledby="rol-t">
+        <button class="flecha" id="rol-ant" aria-label="Rol anterior" data-t-aria="rolAnt"><svg viewBox="0 0 12 20" width="10" height="16" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="rol-actual" id="rol-actual" aria-live="polite">Estudiante</span>
+        <button class="flecha" id="rol-sig" aria-label="Rol siguiente" data-t-aria="rolSig"><svg viewBox="0 0 12 20" width="10" height="16" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
   </section>
 
   <!-- Test: conceptos revisados (✓ acertado, ✗ fallado); un clic abre su ficha -->
-  <nav class="revisados" id="revisados" aria-label="Conceptos revisados">
-    <p class="etiqueta">Conceptos revisados</p>
+  <nav class="revisados" id="revisados" aria-label="Conceptos revisados" data-t-aria="revisados">
+    <p class="etiqueta" data-t="revisados">Conceptos revisados</p>
     <div class="revisados-lista" id="revisados-lista"></div>
   </nav>
 
@@ -55,14 +67,14 @@
   </div>
 
   <!-- Inicio: rueda de conceptos (gira con la rueda del mouse, arrastrando o con ↑ ↓) -->
-  <nav class="rueda" id="rueda" aria-label="Conceptos de los lineamientos">
-    <div class="rueda-lista" id="rueda-lista" role="listbox" tabindex="0" aria-label="Conceptos: usa las flechas para recorrerlos"></div>
+  <nav class="rueda" id="rueda" aria-label="Conceptos de los lineamientos" data-t-aria="ruedaAria">
+    <div class="rueda-lista" id="rueda-lista" role="listbox" tabindex="0" aria-label="Conceptos: usa las flechas para recorrerlos" data-t-aria="ruedaLista"></div>
     <div class="rueda-detalle" id="rueda-detalle" aria-live="polite">
-      <button class="rueda-flecha" id="rueda-ant" aria-label="Concepto anterior">⌃</button>
+      <button class="rueda-flecha" id="rueda-ant" aria-label="Concepto anterior" data-t-aria="concAnt">⌃</button>
       <p class="rueda-desc" id="rueda-desc"></p>
-      <button class="rueda-mapa" id="rueda-mapa" type="button">Ver en el mapa <span aria-hidden="true">→</span></button>
-      <button class="rueda-limpiar" id="rueda-limpiar" type="button" hidden>Empezar otro recorrido</button>
-      <button class="rueda-flecha" id="rueda-sig" aria-label="Concepto siguiente">⌄</button>
+      <button class="rueda-mapa" id="rueda-mapa" type="button" data-t="verMapa">Ver en el mapa <span aria-hidden="true">→</span></button>
+      <button class="rueda-limpiar" id="rueda-limpiar" type="button" hidden data-t="limpiar">Empezar otro recorrido</button>
+      <button class="rueda-flecha" id="rueda-sig" aria-label="Concepto siguiente" data-t-aria="concSig">⌄</button>
     </div>
   </nav>
 
@@ -85,49 +97,49 @@
 
   <!-- Cierre -->
   <section class="panel" id="cierre" aria-labelledby="rango">
-    <p class="etiqueta">Resultados</p>
+    <p class="etiqueta" data-t="resultados">Resultados</p>
     <p class="cifra"><span id="total">0</span><small> pts</small></p>
     <p class="rango" id="rango"></p>
     <dl class="datos">
-      <div><dt>Aciertos</dt><dd id="aciertos"></dd></div>
-      <div><dt>Racha máxima</dt><dd id="racha"></dd></div>
-      <div><dt>Mejor puntaje</dt><dd id="mejor"></dd></div>
+      <div><dt data-t="aciertos">Aciertos</dt><dd id="aciertos"></dd></div>
+      <div><dt data-t="racha">Racha máxima</dt><dd id="racha"></dd></div>
+      <div><dt data-t="mejor">Mejor puntaje</dt><dd id="mejor"></dd></div>
     </dl>
     <div class="progreso" id="progreso-cierre"></div>
     <div class="listas">
-      <div><p class="etiqueta">Dominados</p><p id="dominados" class="conceptos"></p></div>
-      <div><p class="etiqueta">Por explorar</p><p id="explorar" class="conceptos"></p></div>
+      <div><p class="etiqueta" data-t="dominados">Dominados</p><p id="dominados" class="conceptos"></p></div>
+      <div><p class="etiqueta" data-t="explorar">Por explorar</p><p id="explorar" class="conceptos"></p></div>
     </div>
     <div class="acciones">
-      <button class="pildora oscura" id="otra">Jugar otra vez</button>
-      <button class="pildora" id="compartir">Compartir mis resultados</button>
+      <button class="pildora oscura" id="otra" data-t="otra">Jugar otra vez</button>
+      <button class="pildora" id="compartir" data-t="compartir">Compartir mis resultados</button>
     </div>
     <!-- al bajar desde aquí aparece el mapa de conceptos con lo acertado (verde) y lo fallado (rojo) -->
-    <button class="cierre-mapa" id="ver-mapa" type="button"><span>Explora tu mapa de conceptos</span><span class="cierre-flecha" aria-hidden="true">↓</span></button>
+    <button class="cierre-mapa" id="ver-mapa" type="button"><span data-t="verTuMapa">Explora tu mapa de conceptos</span><span class="cierre-flecha" aria-hidden="true">↓</span></button>
   </section>
 
   <!-- Consulta: asistente sobre los documentos (aún sin conectar) -->
   <section class="panel" id="consulta" aria-labelledby="consulta-t">
     <div class="consulta-col">
-    <p class="etiqueta">Consulta</p>
-    <p class="globo" id="consulta-t">Pregúntale a los <em>lineamientos</em>.</p>
-    <p class="nota">Pregunta con tus palabras sobre los Lineamientos de IA de la Universidad El Bosque.</p>
+    <p class="etiqueta" data-t="tabConsulta">Consulta</p>
+    <p class="globo" id="consulta-t" data-t="conTitulo">Pregúntale a los <em>lineamientos</em>.</p>
+    <p class="nota" data-t="conNota">Pregunta con tus palabras sobre los Lineamientos de IA de la Universidad El Bosque.</p>
     <div class="chat" id="chat" aria-live="polite">
-      <p class="msg bot">Hola. ¿Qué quieres saber sobre los lineamientos de IA?</p>
+      <p class="msg bot" data-t="chatHola">Hola. ¿Qué quieres saber sobre los lineamientos de IA?</p>
     </div>
     <form class="caja-pregunta" id="form-consulta">
-      <input id="pregunta" type="text" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta" autocomplete="off">
-      <button class="pildora oscura" type="submit">Enviar <span aria-hidden="true">→</span></button>
+      <input id="pregunta" type="text" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta" data-t-ph="chatPh" data-t-aria="chatAria" autocomplete="off">
+      <button class="pildora oscura" type="submit" data-t="enviar">Enviar <span aria-hidden="true">→</span></button>
     </form>
 
     <div class="consulta-bloque">
-      <p class="etiqueta">Descarga los lineamientos</p>
+      <p class="etiqueta" data-t="descarga">Descarga los lineamientos</p>
       <ul class="descargas">
-        <li><a class="descarga" href="docs/lineamientos-generales.pdf" download data-doc="GEN"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre">Generales</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
-        <li><a class="descarga" href="docs/lineamientos-ensenanza-aprendizaje.pdf" download data-doc="ENS"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre">Enseñanza-Aprendizaje</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
-        <li><a class="descarga" href="docs/lineamientos-ciencia-tecnologia-innovacion.pdf" download data-doc="CIE"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre">Ciencia, Tecnología e Innovación</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
-        <li><a class="descarga" href="docs/lineamientos-extension-educacion-continuada.pdf" download data-doc="EXT"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre">Extensión y Educación Continuada</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
-        <li><a class="descarga" href="docs/lineamientos-gestion-institucional.pdf" download data-doc="GES"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre">Gestión Institucional</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
+        <li><a class="descarga" href="docs/lineamientos-generales.pdf" download data-doc="GEN"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre" data-t="dGEN">Generales</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
+        <li><a class="descarga" href="docs/lineamientos-ensenanza-aprendizaje.pdf" download data-doc="ENS"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre" data-t="dENS">Enseñanza-Aprendizaje</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
+        <li><a class="descarga" href="docs/lineamientos-ciencia-tecnologia-innovacion.pdf" download data-doc="CIE"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre" data-t="dCIE">Ciencia, Tecnología e Innovación</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
+        <li><a class="descarga" href="docs/lineamientos-extension-educacion-continuada.pdf" download data-doc="EXT"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre" data-t="dEXT">Extensión y Educación Continuada</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
+        <li><a class="descarga" href="docs/lineamientos-gestion-institucional.pdf" download data-doc="GES"><span class="d-punto" aria-hidden="true"></span><span class="d-nombre" data-t="dGES">Gestión Institucional</span><span class="d-accion" aria-hidden="true">↓</span></a></li>
       </ul>
     </div>
 
@@ -135,61 +147,61 @@
 
     <div class="consulta-col">
     <div class="consulta-bloque">
-      <p class="etiqueta">Preguntas frecuentes</p>
+      <p class="etiqueta" data-t="faq">Preguntas frecuentes</p>
       <div class="faq">
         <details class="faq-item">
-          <summary>¿Puedo usar IA en mis trabajos?</summary>
-          <p>Depende de la actividad. Los lineamientos piden que cada actividad tenga una regla clara: debes saber si puedes usar IA, para qué, qué tienes que declarar y qué se va a evaluar. Esa instrucción suele estar en el syllabus, la guía de trabajo o la rúbrica.</p>
-          <small>Enseñanza-Aprendizaje, pág. 20</small>
+          <summary data-t="fq1">¿Puedo usar IA en mis trabajos?</summary>
+          <p data-t="fa1">Depende de la actividad. Los lineamientos piden que cada actividad tenga una regla clara: debes saber si puedes usar IA, para qué, qué tienes que declarar y qué se va a evaluar. Esa instrucción suele estar en el syllabus, la guía de trabajo o la rúbrica.</p>
+          <small data-t="fs1">Enseñanza-Aprendizaje, pág. 20</small>
         </details>
         <details class="faq-item">
-          <summary>¿Cuándo tengo que declarar que usé IA?</summary>
-          <p>Cuando la IA tuvo incidencia en lo que entregas, se evalúa, se publica o se deposita en un repositorio: por ejemplo, si la usaste para redactar o reescribir apartados, traducir, generar tablas o imágenes, depurar código o revisar referencias. Declararla no significa que la usaste mal: significa que informas qué apoyo recibiste y asumes la responsabilidad del resultado.</p>
-          <small>Enseñanza-Aprendizaje, pág. 15</small>
+          <summary data-t="fq2">¿Cuándo tengo que declarar que usé IA?</summary>
+          <p data-t="fa2">Cuando la IA tuvo incidencia en lo que entregas, se evalúa, se publica o se deposita en un repositorio: por ejemplo, si la usaste para redactar o reescribir apartados, traducir, generar tablas o imágenes, depurar código o revisar referencias. Declararla no significa que la usaste mal: significa que informas qué apoyo recibiste y asumes la responsabilidad del resultado.</p>
+          <small data-t="fs2">Enseñanza-Aprendizaje, pág. 15</small>
         </details>
         <details class="faq-item">
-          <summary>¿Cómo escribo esa declaración?</summary>
-          <p>Para un apoyo puntual basta una frase breve, como la que proponen los lineamientos: «Para la elaboración de este trabajo utilicé la herramienta [nombre] como apoyo para [describir el uso]. El contenido final fue revisado, ajustado y validado por mí. Asumo la responsabilidad sobre el trabajo entregado». Si el uso fue más amplio, la declaración debe ser más precisa.</p>
-          <small>Enseñanza-Aprendizaje, pág. 16</small>
+          <summary data-t="fq3">¿Cómo escribo esa declaración?</summary>
+          <p data-t="fa3">Para un apoyo puntual basta una frase breve, como la que proponen los lineamientos: «Para la elaboración de este trabajo utilicé la herramienta [nombre] como apoyo para [describir el uso]. El contenido final fue revisado, ajustado y validado por mí. Asumo la responsabilidad sobre el trabajo entregado». Si el uso fue más amplio, la declaración debe ser más precisa.</p>
+          <small data-t="fs3">Enseñanza-Aprendizaje, pág. 16</small>
         </details>
         <details class="faq-item">
-          <summary>¿Qué información no debo poner en una herramienta de IA?</summary>
-          <p>No debes cargar información en herramientas cuyos términos permitan almacenarla, usarla para entrenamiento o pasarla a terceros. Eso incluye datos personales y sensibles, historias clínicas, grabaciones o imágenes identificables, calificaciones, trabajos de estudiantes, documentos internos e información institucional no pública, salvo que exista autorización.</p>
-          <small>Enseñanza-Aprendizaje, pág. 26</small>
+          <summary data-t="fq4">¿Qué información no debo poner en una herramienta de IA?</summary>
+          <p data-t="fa4">No debes cargar información en herramientas cuyos términos permitan almacenarla, usarla para entrenamiento o pasarla a terceros. Eso incluye datos personales y sensibles, historias clínicas, grabaciones o imágenes identificables, calificaciones, trabajos de estudiantes, documentos internos e información institucional no pública, salvo que exista autorización.</p>
+          <small data-t="fs4">Enseñanza-Aprendizaje, pág. 26</small>
         </details>
         <details class="faq-item">
-          <summary>¿La IA puede decidir por mí?</summary>
-          <p>No. Cuando la IA interviene en algo que puede incidir en decisiones, prioridades o recursos, la universidad exige supervisión humana: la IA puede aportar información o apoyar el análisis, pero no sustituye el criterio ni la responsabilidad. Sus respuestas no se adoptan de manera automática.</p>
-          <small>Generales, pág. 25</small>
+          <summary data-t="fq5">¿La IA puede decidir por mí?</summary>
+          <p data-t="fa5">No. Cuando la IA interviene en algo que puede incidir en decisiones, prioridades o recursos, la universidad exige supervisión humana: la IA puede aportar información o apoyar el análisis, pero no sustituye el criterio ni la responsabilidad. Sus respuestas no se adoptan de manera automática.</p>
+          <small data-t="fs5">Generales, pág. 25</small>
         </details>
         <details class="faq-item">
-          <summary>¿Lo que genera la IA tiene derechos de autor?</summary>
-          <p>Por regla general, lo que produce una IA sin una intervención creativa humana suficiente puede no reunir las condiciones para ser una obra protegida por el derecho de autor. Cuando hay intervención humana relevante, se analiza según la ley y la Política de Propiedad Intelectual de la universidad.</p>
-          <small>Generales, pág. 28</small>
+          <summary data-t="fq6">¿Lo que genera la IA tiene derechos de autor?</summary>
+          <p data-t="fa6">Por regla general, lo que produce una IA sin una intervención creativa humana suficiente puede no reunir las condiciones para ser una obra protegida por el derecho de autor. Cuando hay intervención humana relevante, se analiza según la ley y la Política de Propiedad Intelectual de la universidad.</p>
+          <small data-t="fs6">Generales, pág. 28</small>
         </details>
         <details class="faq-item">
-          <summary>¿A quién se dirigen estos lineamientos?</summary>
-          <p>A estudiantes, profesores, investigadores, directivos y personal administrativo que usen, gestionen o desarrollen IA. También orientan a terceros vinculados a la universidad cuando usan información, recursos o servicios institucionales.</p>
-          <small>Generales, pág. 10</small>
+          <summary data-t="fq7">¿A quién se dirigen estos lineamientos?</summary>
+          <p data-t="fa7">A estudiantes, profesores, investigadores, directivos y personal administrativo que usen, gestionen o desarrollen IA. También orientan a terceros vinculados a la universidad cuando usan información, recursos o servicios institucionales.</p>
+          <small data-t="fs7">Generales, pág. 10</small>
         </details>
         <details class="faq-item">
-          <summary>¿Dónde pregunto si tengo una duda que no está aquí?</summary>
-          <p>Puedes escribir a la Comisión Institucional de Expertos en Inteligencia Artificial al correo <a href="mailto:comisionia@unbosque.edu.co">comisionia@unbosque.edu.co</a>, sobre todo cuando no es claro si un uso está permitido, si debe declararse o qué área debe revisar el caso.</p>
-          <small>Enseñanza-Aprendizaje, pág. 33</small>
+          <summary data-t="fq8">¿Dónde pregunto si tengo una duda que no está aquí?</summary>
+          <p data-t="fa8">Puedes escribir a la Comisión Institucional de Expertos en Inteligencia Artificial al correo <a href="mailto:comisionia@unbosque.edu.co">comisionia@unbosque.edu.co</a>, sobre todo cuando no es claro si un uso está permitido, si debe declararse o qué área debe revisar el caso.</p>
+          <small data-t="fs8">Enseñanza-Aprendizaje, pág. 33</small>
         </details>
       </div>
     </div>
-    <p class="contacto">Para más información o inquietudes: <a href="mailto:comisionia@unbosque.edu.co">comisionia@unbosque.edu.co</a></p>
+    <p class="contacto" data-t="contacto1">Para más información o inquietudes: <a href="mailto:comisionia@unbosque.edu.co">comisionia@unbosque.edu.co</a></p>
     </div>
   </section>
 
   <!-- Acerca -->
   <section class="panel" id="acerca" aria-labelledby="acerca-t">
-    <h1 class="globo" id="acerca-t">Acerca de este sitio</h1>
-    <p class="nota">Este micrositio es una iniciativa de la Universidad El Bosque para facilitar la consulta y comprensión de los lineamientos institucionales de inteligencia artificial. Reúne los Lineamientos Generales y cuatro documentos orientadores sobre enseñanza-aprendizaje, ciencia, tecnología e innovación, extensión y educación continuada, y gestión institucional.</p>
-    <p class="nota">En «Juego» puedes responder preguntas sobre situaciones que se presentan en la vida universitaria. Cada respuesta incluye una explicación basada en los lineamientos. El mapa de conceptos aparece junto a las preguntas para consultar los temas relacionados.</p>
-    <p class="nota">En «Consulta» puedes hacer preguntas, descargar los documentos y revisar las preguntas frecuentes de cada lineamiento. «Historias» presenta iniciativas y experiencias relacionadas con el uso de inteligencia artificial en la Universidad.</p>
-    <p class="contacto">Para consultas sobre los lineamientos, escribe a <a href="mailto:comisionia@unbosque.edu.co">comisionia@unbosque.edu.co</a>.</p>
+    <h1 class="globo" id="acerca-t" data-t="acTitulo">Acerca de este sitio</h1>
+    <p class="nota" data-t="acNota1">Este micrositio es una iniciativa de la Universidad El Bosque para facilitar la consulta y comprensión de los lineamientos institucionales de inteligencia artificial. Reúne los Lineamientos Generales y cuatro documentos orientadores sobre enseñanza-aprendizaje, ciencia, tecnología e innovación, extensión y educación continuada, y gestión institucional.</p>
+    <p class="nota" data-t="acNota2">En «Juego» puedes responder preguntas sobre situaciones que se presentan en la vida universitaria. Cada respuesta incluye una explicación basada en los lineamientos. El mapa de conceptos aparece junto a las preguntas para consultar los temas relacionados.</p>
+    <p class="nota" data-t="acNota3">En «Consulta» puedes hacer preguntas, descargar los documentos y revisar las preguntas frecuentes de cada lineamiento. «Historias» presenta iniciativas y experiencias relacionadas con el uso de inteligencia artificial en la Universidad.</p>
+    <p class="contacto" data-t="contacto2">Para consultas sobre los lineamientos, escribe a <a href="mailto:comisionia@unbosque.edu.co">comisionia@unbosque.edu.co</a>.</p>
   </section>
 </main>
 
@@ -198,48 +210,61 @@
   <div class="rv">
     <div class="rv-portada" id="rv-portada">
     <!-- vitrina: portada del sitio. Las historias salen de data/historias.json (pipeline/importar_historias.py) -->
-    <header class="rv-cabecera">
-      <h1 class="solo-lectores" id="historias-t">Historias de inteligencia artificial en la Universidad El Bosque</h1>
+    <header class="rv-cabecera vt-cabecera">
+      <h1 class="solo-lectores" id="historias-t" data-t="hTitulo">Historias de inteligencia artificial en la Universidad El Bosque</h1>
       <p class="rv-bajada" id="rv-intro"></p>
     </header>
 
-    <nav class="vt-filtros" id="rv-filtros" aria-label="Filtrar historias por tema"></nav>
-    <div class="vt-grilla" id="rv-grilla"></div>
+    <!-- dial de media luna: el círculo al centro y los cuatro temas girando a su alrededor;
+         el tema que llega a la aguja queda sintonizado y sus tarjetas aparecen debajo -->
+    <div class="vt-dial" id="rv-dial">
+      <div class="vt-aro" aria-hidden="true"><span class="vt-aguja"></span></div>
+      <section class="vt-invita" aria-labelledby="lin-t">
+        <button class="vt-circulo" type="button" data-ir="inicio">
+          <span class="vt-tag" data-t="cTag">Lineamientos de IA</span>
+          <span class="vt-titulo" id="lin-t" data-t="cTitulo">¿Qué tanto sabes de IA?</span>
+          <span class="vt-texto" data-t="cTexto">Responde situaciones, explora el mapa de conceptos y consulta los documentos.</span>
+          <span class="vt-circulo-ir"><span data-t="cIr">Navegar los lineamientos</span> <span class="vt-flecha" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </button>
+      </section>
+      <div class="vt-dial-temas" id="rv-temas" role="listbox" tabindex="0" aria-label="Temas de las historias: usa las flechas para girar" data-t-aria="dialAria"></div>
+    </div>
+    <div class="vt-tema" id="rv-tema" aria-live="polite"></div>
     </div>
     <article class="rv-articulo" id="rv-articulo" hidden></article>
   </div>
 </section>
 
-<ul class="leyenda" id="leyenda" aria-label="Documentos"></ul>
+<ul class="leyenda" id="leyenda" aria-label="Documentos" data-t-aria="documentos"></ul>
 <aside class="intro-mapa" id="intro-mapa" aria-labelledby="intro-mapa-t">
-  <button class="ficha-cerrar" id="intro-cerrar" aria-label="Ocultar explicación del mapa">×</button>
-  <p class="etiqueta">Mapa de conceptos</p>
-  <h2 class="intro-titulo" id="intro-mapa-t">Una nueva forma de navegar los lineamientos</h2>
-  <p class="intro-texto">Cada punto es un concepto de los cinco documentos de Lineamientos de IA. Su color indica el documento donde más aparece, su tamaño cuántas veces se menciona y cada línea es una relación entre dos conceptos que el juego pone a prueba.</p>
-  <p class="intro-uso">Arrastra para girar. Toca un punto para leer qué dice el texto oficial.</p>
+  <button class="ficha-cerrar" id="intro-cerrar" aria-label="Ocultar explicación del mapa" data-t-aria="introCerrar">×</button>
+  <p class="etiqueta" data-t="mapaT">Mapa de conceptos</p>
+  <h2 class="intro-titulo" id="intro-mapa-t" data-t="introTitulo">Una nueva forma de navegar los lineamientos</h2>
+  <p class="intro-texto" data-t="introTexto">Cada punto es un concepto de los cinco documentos de Lineamientos de IA. Su color indica el documento donde más aparece, su tamaño cuántas veces se menciona y cada línea es una relación entre dos conceptos que el juego pone a prueba.</p>
+  <p class="intro-uso" data-t="introUso">Arrastra para girar. Toca un punto para leer qué dice el texto oficial.</p>
 </aside>
-<button class="pildora volver-resultados" id="volver-resultados" type="button"><span aria-hidden="true">↑</span> Tus resultados</button>
+<button class="pildora volver-resultados" id="volver-resultados" type="button" data-t="volverRes"><span aria-hidden="true">↑</span> Tus resultados</button>
 <aside class="ficha" id="ficha" hidden aria-labelledby="ficha-titulo">
-  <button class="ficha-cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">×</button>
+  <button class="ficha-cerrar" id="ficha-cerrar" aria-label="Cerrar ficha" data-t-aria="fichaCerrar">×</button>
   <p class="ficha-doc" id="ficha-doc"></p>
   <h2 class="ficha-titulo" id="ficha-titulo"></h2>
   <p class="ficha-desc" id="ficha-desc"></p>
   <blockquote class="ficha-cita"><p id="ficha-evidencia"></p><cite id="ficha-fuente"></cite></blockquote>
-  <p class="etiqueta">Dónde aparece</p>
+  <p class="etiqueta" data-t="dondeAparece">Dónde aparece</p>
   <ul class="ficha-docs" id="ficha-docs"></ul>
-  <p class="etiqueta">Se relaciona con</p>
+  <p class="etiqueta" data-t="seRelaciona">Se relaciona con</p>
   <div class="ficha-rel" id="ficha-rel"></div>
   <p class="ficha-pie" id="ficha-pie"></p>
   <div class="ficha-acciones" id="ficha-acciones">
-    <button class="rueda-mapa" type="button" data-accion="mapa">Ver en el mapa <span aria-hidden="true">→</span></button>
-    <button class="rueda-limpiar" type="button" data-accion="limpiar">Empezar otro recorrido</button>
+    <button class="rueda-mapa" type="button" data-accion="mapa" data-t="verMapa">Ver en el mapa <span aria-hidden="true">→</span></button>
+    <button class="rueda-limpiar" type="button" data-accion="limpiar" data-t="limpiar">Empezar otro recorrido</button>
   </div>
 </aside>
-<p class="esquina izq lema">Lineamientos de IA · Universidad El Bosque</p>
+<p class="esquina izq lema" data-t="lema">Vigilada Mineducación</p>
 <p class="esquina der" id="pie">129 fragmentos · 5 documentos</p>
 <div class="burbuja" id="burbuja" hidden></div>
 
 
-<script src="app.js?v=20261127j"></script>
+<script src="app.js?v=20261203d"></script>
 </body>
 </html>
